@@ -1,0 +1,306 @@
+Folder PATH listing
+Volume serial number is 3472-2CE5
+C:.
+³   .htaccess
+³   404.php
+³   about.php
+³   average-nutrients.php
+³   ayar-cards.php
+³   cage-farming.php
+³   catfish.php
+³   catla.php
+³   contact.php
+³   diseases.php
+³   farm-site-selection.php
+³   feed-types.php
+³   feeding.php
+³   fertilizer-1.php
+³   fertilizer-2.php
+³   fertilizer-3.php
+³   fertilizer-4.php
+³   fertilizer-5.php
+³   fertilizer-6.php
+³   fertilizer.php
+³   fish-gallery.php
+³   fish-health-breeding.php
+³   fish-species.php
+³   food-website.php
+³   index.php
+³   induced-breeding.php
+³   market-1.php
+³   market-2.php
+³   market.php
+³   page.php
+³   pond-cleaning-1.php
+³   pond-cleaning-2.php
+³   pond-cleaning-3.php
+³   pond-cleaning-4.php
+³   pond-cleaning-5.php
+³   pond-cleaning.php
+³   pond-construction.php
+³   pond-site-selection.php
+³   prevention.php
+³   README.md
+³   required-nutrients.php
+³   robots.txt
+³   rohu.php
+³   sign-in.php
+³   silver-carp.php
+³   sitemap.php
+³   snakehead.php
+³   tilapia.php
+³   tree.txt
+³   
+ÃÄÄÄadmin
+³       api.php
+³       index.php
+³       login.php
+³       logout.php
+³       
+ÃÄÄÄassets
+³   ÃÄÄÄcss
+³   ³       admin.css
+³   ³       site.css
+³   ³       
+³   ÃÄÄÄimg
+³   ³       bacteria1.jpg
+³   ³       bacteria2.jpg
+³   ³       bacteria3.jpg
+³   ³       bean.jpg
+³   ³       cute.jpg
+³   ³       dis.jpg
+³   ³       disease.jpg
+³   ³       fh.jpg
+³   ³       fh1.jpg
+³   ³       fh2.jpg
+³   ³       fh3.jpg
+³   ³       fh5.jpg
+³   ³       fh7.jpg
+³   ³       fish-logo.svg
+³   ³       fish-logo.webp
+³   ³       fish1.jpg
+³   ³       fish2.jpg
+³   ³       fish3.jpg
+³   ³       fish4.jpg
+³   ³       fish6.jpg
+³   ³       fish6.png
+³   ³       fishexport1.jpg
+³   ³       fishexport2.jpg
+³   ³       fishfarm.jpg
+³   ³       fishfd.jpg
+³   ³       fishland.jpg
+³   ³       fl.jpg
+³   ³       fungal1.jpg
+³   ³       fungal2.jpg
+³   ³       fungal3.jpg
+³   ³       img-0efe518d.jpg
+³   ³       img-32fd6ad0.png
+³   ³       img-46f66642.png
+³   ³       img-5b3c81c2.webp
+³   ³       img-79268155.webp
+³   ³       img-8f7ea275.png
+³   ³       img-d2754abd.jpg
+³   ³       img-d70a2bfd.webp
+³   ³       img-ecb4128a.png
+³   ³       kakatik.jpg
+³   ³       kyin.jpg
+³   ³       medicine.jpg
+³   ³       mh.jpg
+³   ³       mmt.jpg
+³   ³       mp.jpg
+³   ³       myo.jpg
+³   ³       ngar-hmone.jpg
+³   ³       ngar-phyan.jpg
+³   ³       ngar-thann.jpg
+³   ³       np.jpg
+³   ³       nutri.jpg
+³   ³       p4.jpg
+³   ³       pacu.png
+³   ³       parasitic1.jpg
+³   ³       parasitic2.jpg
+³   ³       protect.jpg
+³   ³       rice.jpg
+³   ³       sun.jpg
+³   ³       t1.jpg
+³   ³       t2.jpg
+³   ³       t3.jpg
+³   ³       t5.jpg
+³   ³       t6.jpg
+³   ³       viral1.jpg
+³   ³       viral2.jpg
+³   ³       viral3.jpg
+³   ³       zp.jpg
+³   ³       
+³   ÃÄÄÄjs
+³   ³       admin.js
+³   ³       site.js
+³   ³       
+³   ÀÄÄÄuploads
+³           .htaccess
+³           261007-c0b05f8f.png
+³           261008-0d34b65a.png
+³           261008-63c48bfd.png
+³           261008-bf348114.png
+³           261009-1f41246c.jpg
+³           261009-94c71028.jpg
+³           261009-cc65eb46.jpg
+³           index.html
+³           
+ÃÄÄÄdata
+³   ³   .htaccess
+³   ³   admin.json
+³   ³   categories.json
+³   ³   index.html
+³   ³   login_attempts.json
+³   ³   messages.jsonl
+³   ³   settings.json
+³   ³   species.json
+³   ³   
+³   ÀÄÄÄpages
+³           about.json
+³           average-nutrients.json
+³           ayar-cards.json
+³           cage-farming.json
+³           catfish.json
+³           catla.json
+³           diseases.json
+³           farm-site-selection.json
+³           feed-types.json
+³           feeding.json
+³           fertilizer-1.json
+³           fertilizer-2.json
+³           fertilizer-3.json
+³           fertilizer-4.json
+³           fertilizer-5.json
+³           fertilizer-6.json
+³           fertilizer.json
+³           fish-gallery.json
+³           fish-health-breeding.json
+³           fish-species.json
+³           food-website.json
+³           induced-breeding.json
+³           market-1.json
+³           market-2.json
+³           market.json
+³           pond-cleaning-1.json
+³           pond-cleaning-2.json
+³           pond-cleaning-3.json
+³           pond-cleaning-4.json
+³           pond-cleaning-5.json
+³           pond-cleaning.json
+³           pond-construction.json
+³           pond-site-selection.json
+³           prevention.json
+³           required-nutrients.json
+³           rohu.json
+³           silver-carp.json
+³           snakehead.json
+³           tilapia.json
+³           
+ÃÄÄÄincludes
+³       .htaccess
+³       admin.php
+³       footer.php
+³       header.php
+³       index.html
+³       lib.php
+³       render.php
+³       
+ÀÄÄÄ_original-backup
+    ³   .htaccess
+    ³   average-nutrients.php
+    ³   ayar-cards.php
+    ³   cage-farming.php
+    ³   catfish.php
+    ³   catla.php
+    ³   control.php
+    ³   diseases.php
+    ³   farm-site-selection.php
+    ³   feed-types.php
+    ³   feeding.php
+    ³   fertilizer-1.php
+    ³   fertilizer-2.php
+    ³   fertilizer-3.php
+    ³   fertilizer-4.php
+    ³   fertilizer-5.php
+    ³   fertilizer-6.php
+    ³   fertilizer.php
+    ³   fish-gallery.php
+    ³   fish-health-breeding.php
+    ³   fish-logo.php
+    ³   fish-species.php
+    ³   food-website.php
+    ³   index.html
+    ³   index.php
+    ³   induced-breeding.php
+    ³   market-1.php
+    ³   market-2.php
+    ³   market.php
+    ³   pond-cleaning-1.php
+    ³   pond-cleaning-2.php
+    ³   pond-cleaning-3.php
+    ³   pond-cleaning-4.php
+    ³   pond-cleaning-5.php
+    ³   pond-cleaning.php
+    ³   pond-construction.php
+    ³   pond-site-selection.php
+    ³   prevention.php
+    ³   required-nutrients.php
+    ³   rohu.php
+    ³   sign-in.php
+    ³   silver-carp.php
+    ³   sm.php
+    ³   snakehead.php
+    ³   tilapia.php
+    ³   
+    ÃÄÄÄlegacy-original-html
+    ³       Ayar Fish Farming(?????????????????????????????????????????????).html
+    ³       Ayar1.html
+    ³       Ayarfishfarming(?????????????????).html
+    ³       Ayarfishfarming(??????????????????????????????).html
+    ³       Ayarfishfarming(??????????????????????????????).html
+    ³       control c.html
+    ³       fish logo.html
+    ³       food website.html
+    ³       index.html
+    ³       neww.html
+    ³       pj.html
+    ³       pj2.html
+    ³       pj2_1.html
+    ³       pj2_2.html
+    ³       pj3.html
+    ³       pj3_1.html
+    ³       pj3_2.html
+    ³       pj3_3.html
+    ³       pj3_4.html
+    ³       pj3_5.html
+    ³       pj_1.html
+    ³       pj_2.html
+    ³       pj_3.html
+    ³       pj_4.html
+    ³       pj_5.html
+    ³       pj_6.html
+    ³       sign in.html
+    ³       sm.html
+    ³       varise of fish1.html
+    ³       ??????????????????????????.html
+    ³       ??????????????????????.html
+    ³       ??????????????????????????.html
+    ³       ???????????????????.html
+    ³       ??????????????????????.html
+    ³       ???????????? (Rohu).html
+    ³       ????????????????.html
+    ³       ??????????????????.html
+    ³       ??????????????????.html
+    ³       
+    ÀÄÄÄoriginal-css
+            Ayar1.css
+            css.css
+            feed.css
+            Home.css
+            pj.css
+            pj2.css
+            pj3.css
+            style.css
+            style1.css
+            

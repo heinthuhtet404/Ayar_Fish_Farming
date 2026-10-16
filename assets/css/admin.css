@@ -1,42 +1,1229 @@
-.abar{position:sticky;top:0;z-index:80;background:#0b1f26;color:#fff;display:flex;align-items:center;gap:10px;padding:6px 14px;font:500 14px/1.6 'Noto Sans Myanmar',system-ui,sans-serif;flex-wrap:wrap}
-.ahint{font-size:13px;color:#9fc0c4}
-.abar a,.abar button{color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:8px;padding:4px 12px;text-decoration:none;cursor:pointer;font:inherit}.abar a:hover,.abar button:hover{background:rgba(255,255,255,.2)}
-.abar #a-save{background:var(--gold);color:#3a2a00;font-weight:700}.abar .grow{flex:1}.abar b{margin-right:6px}
-.admin .hd{top:44px}.admin .toc{top:130px}
-#a-panel{display:none;margin-top:18px;background:rgba(255,255,255,.1);border-radius:14px;padding:14px 18px;gap:12px 18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end;font-size:14px}
-.editing #a-panel{display:grid}#a-panel label{display:block;color:#cfe8ea;line-height:1.7}#a-panel input,#a-panel select{display:block;width:100%;margin-top:2px;font:inherit;padding:7px 10px;border:0;border-radius:8px;background:#fff;color:var(--ink)}
-.danger{background:#c0392b!important;color:#fff!important;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit}
-.editing [contenteditable]{outline:2px dashed var(--gold);outline-offset:6px;border-radius:4px;cursor:text}.editing [contenteditable]:focus{outline-style:solid}
-.editing [data-set]{background:rgba(240,180,41,.12)}
-.editing [data-img]{outline:2px dashed var(--gold);outline-offset:4px;cursor:pointer}
-.editing img{outline:2px dashed rgba(240,180,41,.7);outline-offset:3px;cursor:pointer}
-#a-tb{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:90;background:#0b1f26;border-radius:14px;padding:6px;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:96vw;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-#a-tb button{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:9px;padding:6px 12px;font:600 14px/1.5 'Noto Sans Myanmar',system-ui,sans-serif;cursor:pointer}#a-tb button:hover{background:var(--gold);color:#3a2a00}
-.editing #top{display:none!important}
-#a-toast{position:fixed;top:60px;right:16px;z-index:200;padding:10px 18px;border-radius:12px;color:#fff;font:500 15px/1.6 'Noto Sans Myanmar',system-ui;opacity:0;transform:translateY(-8px);transition:.25s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-#a-toast.show{opacity:1;transform:none}#a-toast.ok{background:#1d7a3a}#a-toast.err{background:#b23a2c}
-.a-modal{position:fixed;inset:0;background:rgba(8,30,38,.6);z-index:150;display:grid;place-items:center;padding:16px;overflow:auto}
-.a-box{background:#fff;border-radius:18px;width:min(520px,100%);padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.4)}.a-box h3{margin-bottom:6px}
-.a-box label{display:block;font-weight:600;margin-top:12px;font-size:15px;line-height:1.7}.a-box input,.a-box select,.a-box textarea{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;margin-top:2px}
-.imgf{display:flex;gap:8px;align-items:center}.imgf .btn{white-space:nowrap;padding:8px 16px;margin:0}.a-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
-.spw{position:relative}.adm-ov{position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:5}.adm-ov button{background:#0b1f26;color:#fff;border:0;border-radius:8px;padding:4px 9px;cursor:pointer;font-size:14px}.adm-ov button:hover{background:var(--gold);color:#000}
-.spadd{border:2px dashed var(--river);background:transparent;color:var(--river);border-radius:var(--r);min-height:200px;font:600 18px/1.6 inherit;font-family:inherit;cursor:pointer}.spadd:hover{background:var(--mist)}
-/* login */
-.lg{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#08363f,#0f6e7a);padding:16px}.lgbox{background:#fff;border-radius:22px;padding:clamp(22px,5vw,40px);width:min(430px,100%);box-shadow:0 30px 70px rgba(0,0,0,.35);text-align:center}
-.lgbox h1{font-size:26px;margin:10px 0 2px}.lgbox p{color:var(--muted);margin:0 0 10px;font-size:16px;line-height:1.8}.lgbox .form{border:0;padding:0;text-align:left;margin:0}.lgbox .form .btn{width:100%;justify-content:center}.lgbox .back{margin-top:16px;font-size:15px}
-/* dashboard */
-.dash{display:grid;grid-template-columns:250px 1fr;min-height:100vh;background:#f2f7f6;font-size:16px;line-height:1.8}
-.side{background:var(--deep);color:#cfe3e5;padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}.side .brand{color:#fff;margin:0 8px 18px}.side .brand small{color:#9fc0c4}
-.side nav{display:flex;flex-direction:column;gap:2px}.side nav a,.side .vw,.side .lo{display:flex;align-items:center;gap:10px;color:#cfe3e5;text-decoration:none;padding:9px 14px;border-radius:10px}.side nav a:hover,.side .vw:hover,.side .lo:hover{background:rgba(255,255,255,.1)}
-.side nav a.on{background:#fff;color:var(--deep);font-weight:600}.side em{margin-left:auto;background:var(--gold);color:#3a2a00;border-radius:999px;padding:0 9px;font:700 12px/20px system-ui}
-.side .vw{margin-top:auto;background:rgba(240,180,41,.18);color:#ffe29a}
-.dmain{padding:clamp(16px,3vw,36px);min-width:0}.dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.dtop h1{font-size:28px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}.stats div{background:#fff;border-radius:14px;padding:14px 18px;color:var(--muted);border:1px solid var(--line)}.stats b{display:block;font:700 30px/1.3 system-ui;color:var(--river)}
-.card2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 20px 12px;margin-bottom:18px;overflow-x:auto}.card2>h2{font-size:18px;padding:14px 0 4px}.card2 h2 small{color:var(--muted);font:500 13px system-ui;margin-left:6px}
-.card2 table{width:100%;border-collapse:collapse}.card2 tr+tr td{border-top:1px solid var(--line)}.card2 td{padding:10px 4px;vertical-align:middle}.card2 .t a,.card2 .t b{color:var(--deep);font-weight:600;text-decoration:none}.card2 .t small{display:block;color:var(--muted);font-size:13px;line-height:1.6}
-.card2 .ac{white-space:nowrap;text-align:right}.card2 .ac button,.card2 .ib,.msg .mh button{background:var(--mist);border:0;border-radius:8px;padding:4px 10px;margin-left:4px;cursor:pointer;text-decoration:none;font-size:15px;display:inline-block;line-height:1.7;color:var(--ink)}.card2 .ac button:hover,.card2 .ib:hover{background:var(--gold)}
-.card2 .th{display:inline-block;width:46px;height:34px;object-fit:contain;vertical-align:middle;margin-right:10px;background:var(--mist);border-radius:6px}.big{font-size:24px}
-.msg .mh{display:flex;gap:12px;align-items:center;padding-top:10px}.msg .mh small{color:var(--muted);flex:1}.empty{color:var(--muted);padding:30px 0}
-.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.mg figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.mg img{width:100%;height:130px;object-fit:cover}.mg figcaption{display:flex;justify-content:space-between;padding:8px}.mg button{background:var(--mist);border:0;border-radius:8px;padding:2px 10px;cursor:pointer}
-.form.wide{max-width:720px;margin-bottom:22px}.form h2{font-size:20px;margin:18px 0 0}.form h2:first-child{margin-top:0}.hint{color:var(--muted);font-size:15px;margin:2px 0 8px}
-@media(max-width:860px){.dash{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.side nav{flex-direction:row;flex-wrap:wrap}.side .vw{margin:0}}
+/* ============================================================
+   AYAR FISH FARMING — ADMIN UI
+   Matched to site.css — olive • sky • blue palette
+   ============================================================ */
+
+/* ============ 1. TOKENS (mirror site.css) ============ */
+:root {
+    --olive: #c0c960;
+    --olive-dark: #96a13e;
+    --olive-light: #d4dc87;
+    --olive-soft: #f5f8de;
+    --olive-glow: rgba(192, 201, 96, .35);
+
+    --sky: #eaf3fc;
+    --sky-dark: #d4e3f2;
+    --sky-soft: #f7fbff;
+
+    --blue: #60a1d9;
+    --blue-dark: #3670a8;
+    --blue-light: #8bc0e6;
+    --blue-soft: #e8f1fa;
+    --blue-glow: rgba(96, 161, 217, .3);
+
+    --ink: #16293d;
+    --ink-2: #2f4a63;
+    --body: #526b82;
+    --muted: #7a90a5;
+    --muted-2: #a6b8c9;
+
+    --white: #ffffff;
+    --bg: #f7fbff;
+    --paper: #ffffff;
+    --line: #dce8f2;
+    --line-2: #c2d5e5;
+
+    --sh-xs: 0 1px 2px rgba(22, 41, 61, .04);
+    --sh-sm: 0 2px 8px -2px rgba(22, 41, 61, .06);
+    --sh: 0 8px 24px -10px rgba(22, 41, 61, .1);
+    --sh-md: 0 16px 40px -14px rgba(22, 41, 61, .14);
+    --sh-lg: 0 28px 64px -20px rgba(22, 41, 61, .18);
+
+    --r-xs: 8px;
+    --r-sm: 12px;
+    --r: 18px;
+    --r-lg: 24px;
+    --r-xl: 32px;
+    --r-full: 999px;
+
+    --ease: cubic-bezier(.4, 0, .2, 1);
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+    --t: 220ms var(--ease);
+    --t-slow: 460ms var(--ease-out);
+
+    /* Legacy aliases — old admin code ကို ချိုးဖျက်မနေစေရန် */
+    --deep: #16293d;
+    --river: #3670a8;
+    --mist: #e8f1fa;
+    --gold: #c0c960;
+}
+
+/* ============ 2. ADMIN TOP BAR ============ */
+.abar {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: var(--ink);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    font: 500 14px/1.6 'Noto Sans Myanmar', system-ui, sans-serif;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 20px rgba(22, 41, 61, .15);
+    border-bottom: 2px solid var(--olive);
+}
+
+.abar b {
+    margin-right: 8px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--olive);
+}
+
+.abar b .icon {
+    color: var(--olive);
+}
+
+.ahint {
+    font-size: 13px;
+    color: rgba(255, 255, 255, .6);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ahint .icon {
+    color: var(--blue-light);
+}
+
+.abar a,
+.abar button {
+    color: var(--white);
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: var(--r-full);
+    padding: 6px 14px;
+    text-decoration: none;
+    cursor: pointer;
+    font: inherit;
+    transition: all var(--t);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.4;
+}
+
+.abar a:hover,
+.abar button:hover {
+    background: rgba(255, 255, 255, .18);
+    border-color: rgba(255, 255, 255, .25);
+    transform: translateY(-1px);
+}
+
+.abar #a-save {
+    background: var(--olive);
+    color: var(--ink);
+    font-weight: 800;
+    border-color: var(--olive);
+}
+
+.abar #a-save:hover {
+    background: var(--olive-light);
+    color: var(--ink);
+    box-shadow: 0 8px 20px -6px var(--olive-glow);
+}
+
+.abar .grow {
+    flex: 1;
+}
+
+/* Admin mode — shift sticky header + TOC down */
+.admin-mode .hd {
+    top: 48px;
+}
+
+.admin-mode .toc {
+    top: 156px;
+}
+
+.admin-mode #prog {
+    top: 48px;
+}
+
+.admin-mode .search-msg {
+    top: 156px;
+}
+
+/* ============ 3. EDIT PANEL ============ */
+#a-panel {
+    display: none;
+    margin-top: 20px;
+    background: var(--white);
+    border: 1.5px solid var(--olive);
+    border-radius: var(--r-lg);
+    padding: 20px 24px;
+    gap: 16px 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: end;
+    font-size: 14px;
+    box-shadow: var(--sh-md), var(--olive-glow);
+}
+
+.editing #a-panel {
+    display: grid;
+}
+
+#a-panel label {
+    display: block;
+    color: var(--ink);
+    line-height: 1.7;
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+#a-panel input,
+#a-panel select {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    font: inherit;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 10px 14px;
+    border: 1.5px solid var(--line-2);
+    border-radius: var(--r-sm);
+    background: var(--sky-soft);
+    color: var(--ink);
+    transition: all var(--t);
+    font-size: 15px;
+}
+
+#a-panel input:focus,
+#a-panel select:focus {
+    outline: 0;
+    border-color: var(--olive);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(192, 201, 96, .18);
+}
+
+/* ============ 4. DANGER / EDITING STATES ============ */
+.danger {
+    background: #d9534f !important;
+    color: var(--white) !important;
+    border: 0;
+    border-radius: var(--r-sm);
+    padding: 10px 16px;
+    cursor: pointer;
+    font: 700 14px/1.4 'Noto Sans Myanmar', system-ui, sans-serif;
+    transition: all var(--t);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.danger:hover {
+    background: #b93d39 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -6px rgba(217, 83, 79, .5);
+}
+
+.editing [contenteditable] {
+    outline: 2px dashed var(--olive);
+    outline-offset: 6px;
+    border-radius: 4px;
+    cursor: text;
+    transition: outline var(--t);
+}
+
+.editing [contenteditable]:focus {
+    outline-style: solid;
+    outline-color: var(--olive-dark);
+    background: var(--olive-soft);
+}
+
+.editing [data-set] {
+    background: rgba(192, 201, 96, .12);
+    border-radius: 4px;
+}
+
+.editing [data-img] {
+    outline: 2px dashed var(--olive);
+    outline-offset: 4px;
+    cursor: pointer;
+    transition: all var(--t);
+}
+
+.editing [data-img]:hover {
+    outline-color: var(--olive-dark);
+    background: var(--olive-soft);
+}
+
+.editing img {
+    outline: 2px dashed rgba(192, 201, 96, .7);
+    outline-offset: 3px;
+    cursor: pointer;
+    transition: all var(--t);
+}
+
+.editing img:hover {
+    outline-color: var(--olive);
+    outline-style: solid;
+}
+
+.editing #top {
+    display: none !important;
+}
+
+/* ============ 5. FLOATING TOOLBAR ============ */
+#a-tb {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    background: var(--ink);
+    border: 2px solid var(--olive);
+    border-radius: var(--r-lg);
+    padding: 8px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 96vw;
+    box-shadow: 0 20px 50px rgba(22, 41, 61, .4), var(--olive-glow);
+}
+
+#a-tb button {
+    background: rgba(255, 255, 255, .08);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: var(--r-sm);
+    padding: 8px 14px;
+    font: 600 14px/1.4 'Noto Sans Myanmar', system-ui, sans-serif;
+    cursor: pointer;
+    transition: all var(--t);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#a-tb button:hover {
+    background: var(--olive);
+    color: var(--ink);
+    border-color: var(--olive);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -6px var(--olive-glow);
+}
+
+/* ============ 6. TOAST ============ */
+#a-toast {
+    position: fixed;
+    top: 72px;
+    right: 20px;
+    z-index: 200;
+    padding: 14px 22px;
+    border-radius: var(--r-lg);
+    color: var(--white);
+    font: 600 15px/1.5 'Noto Sans Myanmar', system-ui, sans-serif;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: all .3s var(--ease-out);
+    pointer-events: none;
+    box-shadow: var(--sh-lg);
+    border: 1px solid;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#a-toast.show {
+    opacity: 1;
+    transform: none;
+}
+
+#a-toast.ok {
+    background: rgba(61, 214, 138, .95);
+    color: #0a3a22;
+    border-color: rgba(61, 214, 138, .6);
+}
+
+#a-toast.err {
+    background: rgba(217, 83, 79, .95);
+    color: var(--white);
+    border-color: rgba(217, 83, 79, .6);
+}
+
+/* ============ 7. MODAL ============ */
+.a-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 41, 61, .55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 150;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    overflow: auto;
+    animation: modalIn .28s var(--ease-out);
+}
+
+@keyframes modalIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.a-box {
+    background: var(--white);
+    border-radius: var(--r-xl);
+    width: min(540px, 100%);
+    padding: 32px;
+    box-shadow: var(--sh-lg), 0 0 0 1px rgba(192, 201, 96, .15);
+    animation: boxIn .35s var(--ease-out);
+}
+
+@keyframes boxIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.a-box h3 {
+    margin: 0 0 16px;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.4;
+    padding: 4px 0;
+}
+
+.a-box label {
+    display: block;
+    font-weight: 700;
+    margin-top: 16px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+.a-box input,
+.a-box select,
+.a-box textarea {
+    width: 100%;
+    font: inherit;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 15px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--line-2);
+    border-radius: var(--r-sm);
+    margin-top: 6px;
+    background: var(--sky-soft);
+    color: var(--ink);
+    transition: all var(--t);
+}
+
+.a-box input:focus,
+.a-box select:focus,
+.a-box textarea:focus {
+    outline: 0;
+    border-color: var(--blue);
+    background: var(--white);
+    box-shadow: 0 0 0 4px var(--blue-glow);
+}
+
+.imgf {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.imgf .btn {
+    white-space: nowrap;
+    padding: 10px 18px;
+    margin: 0;
+}
+
+.a-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+/* ============ 8. SPECIES ADMIN OVERLAY ============ */
+.spw {
+    position: relative;
+}
+
+.adm-ov {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+    z-index: 5;
+}
+
+.adm-ov button {
+    background: rgba(22, 41, 61, .9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: var(--r-sm);
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all var(--t);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.adm-ov button:hover {
+    background: var(--olive);
+    color: var(--ink);
+    border-color: var(--olive);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -6px var(--olive-glow);
+}
+
+/* ============ 9. ADD SPECIES BUTTON ============ */
+.spadd {
+    border: 2px dashed var(--blue);
+    background: transparent;
+    color: var(--blue-dark);
+    border-radius: var(--r-lg);
+    min-height: 240px;
+    font: 700 17px/1.5 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all var(--t);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 30px;
+}
+
+.spadd:hover {
+    background: var(--blue-soft);
+    border-color: var(--blue-dark);
+    color: var(--blue-dark);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px -10px var(--blue-glow);
+}
+
+.spadd .icon {
+    color: var(--blue);
+    stroke-width: 1.5;
+}
+
+/* ============ 10. LOGIN PAGE ============ */
+.lg {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 30% 20%, rgba(192, 201, 96, .2), transparent 60%),
+        radial-gradient(ellipse at 70% 80%, rgba(96, 161, 217, .25), transparent 60%),
+        linear-gradient(135deg, var(--sky) 0%, var(--blue-soft) 100%);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.lg::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--olive-glow), transparent 65%);
+    pointer-events: none;
+}
+
+.lg::after {
+    content: "";
+    position: absolute;
+    bottom: -150px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--blue-glow), transparent 65%);
+    pointer-events: none;
+}
+
+.lgbox {
+    background: var(--white);
+    border-radius: var(--r-xl);
+    padding: clamp(32px, 5vw, 48px);
+    width: min(450px, 100%);
+    box-shadow: var(--sh-lg), 0 0 0 1px rgba(192, 201, 96, .15);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    border-top: 4px solid transparent;
+    background-clip: padding-box;
+}
+
+.lgbox::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--olive));
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+}
+
+.lgbox h1 {
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin: 12px 0 6px;
+    color: var(--ink);
+    line-height: 1.4;
+    padding: 4px 0;
+}
+
+.lgbox p {
+    color: var(--body);
+    margin: 0 0 24px;
+    font-size: 15px;
+    line-height: 1.8;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+.lgbox .form {
+    border: 0;
+    padding: 0;
+    text-align: left;
+    margin: 0;
+    background: transparent;
+    box-shadow: none;
+    max-width: none;
+}
+
+.lgbox .form .btn {
+    width: 100%;
+    justify-content: center;
+    background: var(--blue);
+    color: var(--white);
+    margin-top: 24px;
+}
+
+.lgbox .form .btn:hover {
+    background: var(--blue-dark);
+    box-shadow: 0 12px 24px -8px var(--blue-glow);
+}
+
+.lgbox .form label {
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin: 18px 0 6px;
+}
+
+.lgbox .form input {
+    border: 1.5px solid var(--line-2);
+    border-radius: var(--r-sm);
+    background: var(--sky-soft);
+    padding: 14px 18px;
+    font-size: 16px;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    transition: all var(--t);
+    width: 100%;
+}
+
+.lgbox .form input:focus {
+    outline: 0;
+    border-color: var(--blue);
+    background: var(--white);
+    box-shadow: 0 0 0 4px var(--blue-glow);
+}
+
+.lgbox .back {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.lgbox .back a {
+    color: var(--blue-dark);
+    font-weight: 600;
+}
+
+.lgbox .back a:hover {
+    color: var(--olive-dark);
+}
+
+/* ============ 11. DASHBOARD ============ */
+.dash {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+    background: var(--bg);
+    font-size: 15.5px;
+    line-height: 1.8;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+.side {
+    background: var(--ink);
+    color: rgba(255, 255, 255, .75);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 255, 255, .06);
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+.side .brand {
+    color: var(--white);
+    margin: 0 8px 24px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+.side .brand:hover {
+    transform: none;
+}
+
+.side .brand small {
+    color: var(--olive);
+}
+
+.side nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.side nav a,
+.side .vw,
+.side .lo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, .75);
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: var(--r-sm);
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: all var(--t);
+    line-height: 1.5;
+}
+
+.side nav a:hover,
+.side .vw:hover,
+.side .lo:hover {
+    background: rgba(255, 255, 255, .08);
+    color: var(--white);
+}
+
+.side nav a.on {
+    background: var(--olive);
+    color: var(--ink);
+    font-weight: 800;
+}
+
+.side nav a.on:hover {
+    background: var(--olive-light);
+}
+
+.side em {
+    margin-left: auto;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: var(--r-full);
+    padding: 2px 10px;
+    font: 800 11.5px/1.6 'Plus Jakarta Sans', system-ui;
+    font-style: normal;
+}
+
+.side nav a.on em {
+    background: var(--ink);
+    color: var(--olive);
+}
+
+.side .vw {
+    margin-top: auto;
+    background: rgba(192, 201, 96, .15);
+    color: var(--olive-light);
+    border: 1px solid rgba(192, 201, 96, .3);
+}
+
+.side .vw:hover {
+    background: rgba(192, 201, 96, .25);
+    color: var(--olive-light);
+    border-color: var(--olive);
+}
+
+.side .lo {
+    color: rgba(255, 255, 255, .6);
+    border: 1px solid rgba(255, 255, 255, .1);
+}
+
+.side .lo:hover {
+    background: rgba(217, 83, 79, .15);
+    color: #ff8f8b;
+    border-color: rgba(217, 83, 79, .3);
+}
+
+/* ============ 12. DASHBOARD MAIN ============ */
+.dmain {
+    padding: clamp(20px, 3vw, 40px);
+    min-width: 0;
+    background: var(--bg);
+}
+
+.dtop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.dtop h1 {
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.4;
+    padding: 4px 0;
+    letter-spacing: 0;
+}
+
+/* ============ 13. STATS GRID ============ */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stats div {
+    background: var(--white);
+    border-radius: var(--r-lg);
+    padding: 20px 24px;
+    color: var(--body);
+    border: 1px solid var(--line);
+    box-shadow: var(--sh-xs);
+    transition: all var(--t-slow);
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+}
+
+.stats div::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--olive));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-slow);
+}
+
+.stats div:hover {
+    border-color: var(--blue);
+    box-shadow: var(--sh-lg), 0 0 0 1px var(--blue);
+    transform: translateY(-4px);
+}
+
+.stats div:hover::before {
+    transform: scaleX(1);
+}
+
+.stats b {
+    display: block;
+    font: 800 32px/1.2 'Plus Jakarta Sans', system-ui;
+    color: var(--blue-dark);
+    margin-bottom: 4px;
+    letter-spacing: -.02em;
+}
+
+/* ============ 14. CARD2 (data panels) ============ */
+.card2 {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 8px 24px 16px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    box-shadow: var(--sh-xs);
+    transition: all var(--t);
+}
+
+.card2:hover {
+    box-shadow: var(--sh-sm);
+}
+
+.card2 > h2 {
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    padding: 18px 0 12px;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+.card2 h2 small {
+    color: var(--muted);
+    font: 500 13px 'Noto Sans Myanmar', system-ui;
+    margin-left: 8px;
+    font-weight: 500;
+}
+
+.card2 table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.card2 tr + tr td {
+    border-top: 1px solid var(--line);
+}
+
+.card2 td {
+    padding: 14px 4px;
+    vertical-align: middle;
+    line-height: 1.7;
+}
+
+.card2 .t a,
+.card2 .t b {
+    color: var(--blue-dark);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color var(--t);
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+.card2 .t a:hover {
+    color: var(--olive-dark);
+}
+
+.card2 .t small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 2px;
+}
+
+.card2 .ac {
+    white-space: nowrap;
+    text-align: right;
+}
+
+.card2 .ac button,
+.card2 .ib,
+.msg .mh button {
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    border: 1px solid transparent;
+    border-radius: var(--r-sm);
+    padding: 7px 14px;
+    margin-left: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.4;
+    transition: all var(--t);
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+.card2 .ac button:hover,
+.card2 .ib:hover {
+    background: var(--olive);
+    color: var(--ink);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px var(--olive-glow);
+}
+
+.card2 .th {
+    display: inline-block;
+    width: 52px;
+    height: 40px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 12px;
+    background: var(--sky-soft);
+    border-radius: var(--r-xs);
+    border: 1px solid var(--line);
+    padding: 4px;
+}
+
+.big {
+    font-size: 22px;
+}
+
+/* ============ 15. MESSAGES ============ */
+.msg .mh {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding-top: 14px;
+}
+
+.msg .mh small {
+    color: var(--muted);
+    flex: 1;
+    line-height: 1.6;
+}
+
+.empty {
+    color: var(--muted);
+    padding: 40px 0;
+    text-align: center;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+/* ============ 16. MEDIA GRID ============ */
+.mg {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.mg figure {
+    margin: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition: all var(--t-slow);
+    box-shadow: var(--sh-xs);
+}
+
+.mg figure:hover {
+    border-color: var(--olive);
+    box-shadow: var(--sh-md), var(--olive-glow);
+    transform: translateY(-4px);
+}
+
+.mg img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    background: var(--sky-soft);
+}
+
+.mg figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--body);
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    gap: 8px;
+}
+
+.mg button {
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    border: 0;
+    border-radius: var(--r-sm);
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all var(--t);
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+.mg button:hover {
+    background: #d9534f;
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+/* ============ 17. FORM WIDE ============ */
+.form.wide {
+    max-width: 760px;
+    margin-bottom: 28px;
+}
+
+.form h2 {
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 24px 0 12px;
+    padding: 4px 0;
+    line-height: 1.4;
+}
+
+.form h2:first-child {
+    margin-top: 0;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 4px 0 12px;
+    line-height: 1.6;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+/* ============ 18. BUTTON OVERRIDES ============ */
+.admin-mode .btn {
+    /* Site .btn styling applies — just ensure consistent */
+}
+
+/* ============ 19. RESPONSIVE ============ */
+@media (max-width: 860px) {
+    .dash {
+        grid-template-columns: 1fr;
+    }
+
+    .side {
+        position: static;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 14px 16px;
+        gap: 8px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .side .brand {
+        margin: 0 12px 0 0;
+    }
+
+    .side nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .side nav a,
+    .side .vw,
+    .side .lo {
+        padding: 8px 12px;
+        font-size: 13.5px;
+    }
+
+    .side .vw {
+        margin: 0;
+    }
+
+    .side .lo {
+        margin-left: auto;
+    }
+
+    .dmain {
+        padding: 20px 16px;
+    }
+
+    .dtop h1 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 640px) {
+    .abar {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .abar a,
+    .abar button {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .abar .ahint {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .card2 {
+        padding: 4px 14px 12px;
+    }
+
+    .a-box {
+        padding: 24px;
+    }
+
+    #a-tb {
+        bottom: 12px;
+        padding: 6px;
+    }
+
+    #a-tb button {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+}
+
+/* ============ 20. REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::after,
+    *::before {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

@@ -1,1 +1,2 @@
-<?php $slug='about';require __DIR__.'/includes/render.php';
+<?php $slug = 'about';
+require __DIR__ . '/includes/render.php';

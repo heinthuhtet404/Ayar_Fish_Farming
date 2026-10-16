@@ -151,9 +151,9 @@ function cat_icon($data_icon)
                         <button type="button" data-fs="1" aria-label="ကြီး">
                             <?= icon('type', 16) ?>
                         </button>
-                        <button type="button" onclick="print()">
+                        <!-- <button type="button" onclick="print()">
                             <?= icon('print', 14) ?> Print
-                        </button>
+                        </button> -->
                     </div>
                     <?php if ($adm && !empty($page['pb'])): $pg = $page['pg']; ?>
                         <div id="a-panel">

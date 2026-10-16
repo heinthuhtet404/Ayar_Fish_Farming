@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="assets/responsive.css">
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>ဈေးကွက်တင်ပို့မှု1🚢🚢</title>
+	<title>ဈေးကွက်တင်ပို့မှု1</title>
 	<style type="text/css">
 		*{
 			margin: 0px;
@@ -70,7 +70,7 @@
 </head>
 <body bgcolor="lightblue" class="site-page">
 		<header>
-			<h1>ပြည်တွင်း/ ပြည်ပဈေးကွက်တင်ပို့မှု🚢🚢</h1>
+			<h1>ပြည်တွင်း/ ပြည်ပဈေးကွက်တင်ပို့မှု</h1>
 		</header>
 		<section>
 			<div class="content">

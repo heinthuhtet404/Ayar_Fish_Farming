@@ -1,7 +1,7 @@
 <?php if (empty($page['raw'])): ?></article>
-    <aside class="toc" id="toc" aria-label="မာတိကာ"></aside>
+    <aside class="toc" id="toc" aria-label="မာတိကာ" hidden></aside>
     </div>
-    <?php if ($cur): $items = $CATS[$cur['ci']]['items'];
+    <?php if (!empty($cur)): $items = $CATS[$cur['ci']]['items'] ?? [];
         $pv = $items[$cur['ii'] - 1] ?? null;
         $nx = $items[$cur['ii'] + 1] ?? null; ?>
         <div class="wrap pager"><?php if ($pv): ?><a href="<?= h($pv[1]) ?>">
@@ -11,8 +11,8 @@
                 </a><?php endif; ?></div>
         <section class="rel">
             <div class="wrap">
-                <h2><?= h($CATS[$cur['ci']]['title']) ?><span<?= ed('rel_suffix') ?>><?= h(T('rel_suffix')) ?></span></h2>
-                <div class="rl"><?php foreach ($items as $it): if ($it[2] === $cs) continue; ?><a href="<?= h($it[1]) ?>"><?= h($it[0]) ?></a><?php endforeach; ?></div>
+                <h2><?= h($CATS[$cur['ci']]['title'] ?? '') ?><span<?= ed('rel_suffix') ?>><?= h(T('rel_suffix')) ?></span></h2>
+                <div class="rl"><?php foreach ($items as $i => $it): if ($i === $cur['ii']) continue; ?><a href="<?= h($it[1]) ?>"><?= h($it[0]) ?></a><?php endforeach; ?></div>
             </div>
         </section>
 <?php endif;
@@ -32,7 +32,7 @@ endif; ?>
             <div class="fg">
                 <div>
                     <a class="brand" href="index.php">
-                        <img src="<?= h(IMG('logo')) ?>" alt="" <?= edimg('logo') ?>>
+                        <!-- <img src="<?= h(IMG('logo')) ?>" alt="" <?= edimg('logo') ?>> -->
                         <span>
                             <span<?= ed('brand_name') ?>><?= h(T('brand_name')) ?></span>
                             <small<?= ed('brand_sub') ?>><?= h(T('brand_sub')) ?></small>
@@ -41,13 +41,13 @@ endif; ?>
                 </div>
                 <div>
                     <h4<?= ed('footer_col1') ?>><?= h(T('footer_col1')) ?></h4>
-                    <?php foreach (array_slice($CATS, 0, 3, true) as $i => $c): ?>
+                    <?php foreach (array_slice($CATS ?? [], 0, 3, true) as $i => $c): ?>
                         <a href="index.php#c<?= $i ?>"><?= h($c['title']) ?></a>
                     <?php endforeach; ?>
                 </div>
                 <div>
                     <h4<?= ed('footer_col2') ?>><?= h(T('footer_col2')) ?></h4>
-                    <?php foreach (array_slice($CATS, 3, 3, true) as $i => $c): ?>
+                    <?php foreach (array_slice($CATS ?? [], 3, 3, true) as $i => $c): ?>
                         <a href="index.php#c<?= $i ?>"><?= h($c['title']) ?></a>
                     <?php endforeach; ?>
                 </div>

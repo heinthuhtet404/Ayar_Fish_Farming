@@ -9,7 +9,7 @@
 	<title>ဈေးကွက်တင်ပို့မှု🚢🚢</title>
 </head>
 <body bgcolor="lightblue" class="site-page"> 
-		<h1 style="color:black; text-align: center;">ဈေးကွက်တင်ပို့မှု🚢🚢</h1><br>
+		<h1 style="color:black; text-align: center;">ဈေးကွက်တင်ပို့မှု</h1><br>
 		<ul style="color: black; margin-left: 50px; margin-right: 50px; font-size: 25px;">
 			<li><b> မြန်မာနိုင်ငံရှိ အိမ်ထောင်စု အများစုသည် အဓိက မြစ်ကြီး လေးစင်းတစ်လျှောက်နှင့် မြစ်ဝကျွန်းပေါ်ဒေသများတွင် နေထိုင်လာ စဉ်ကတည်းက ကုန်းတွင်းပိုင်း ငါးဖမ်းလုပ်ငန်းမှ ရရှိသည့် ရေချိုငါးများသည် နေ့စဉ် အစားအစာ အတွက် သာ မဟုတ်ပဲ ကုန်သွယ်မူ့ အတွက် လည်း အဓိကဖြစ်ခဲ့သည်။</b></li><br>
 
@@ -20,14 +20,14 @@
 		<section class="container">
 			<div class="card">
 				<div class="card-image FishExport2"></div>
-				<h3 align="center">ဈေးကွက်တင်ပို့မှု🚢🚢</h3>
+				<h3 align="center">ဈေးကွက်တင်ပို့မှု</h3>
 				<h4>(၁) မြန်မာနိုင်ငံ <br>ငါးဈေးကွက်တင်ပို့မှု<br></h4>
 				<a href="market-1.php">ပိုမိုသိရှိရန်</a>
 			</div>
 
 			<div class="card">
 				<div class="card-image FishExport1" ></div>
-				<h3 align="center">ဈေးကွက်တင်ပို့မှု🚢🚢</h3>
+				<h3 align="center">ဈေးကွက်တင်ပို့မှု</h3>
 				<h4>(၂) ဧရာဝတီတိုင်းဒေသကြီး <br>ငါးဈေးကွက်တင်ပို့မှု</h4>
 				<a href="market-2.php">ပိုမိုသိရှိရန်</a>
 			</div>

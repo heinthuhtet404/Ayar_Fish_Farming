@@ -70,7 +70,7 @@
 </head>
 <body bgcolor="lightblue" class="site-page">
 		<header>
-			<h1>ငါးကန်သန့်ရှင်းရေးအချက်(၁)🐟🐟</h1>
+			<h1>ငါးကန်သန့်ရှင်းရေးအချက်(၁)</h1>
 		</header>
 		<section>
 			<div class="content">

@@ -2,7 +2,7 @@
    AYAR FISH FARMING — FINAL POLISHED UI
    Light • Airy • Myanmar-optimized • Professional SVG icons
    Palette: #c0c960 olive • #eaf3fc sky • #60a1d9 blue
-   FULLY RESPONSIVE — 320px to 1920px+
+   FULLY RESPONSIVE — 320px to 1920px+ • ALIGNMENT FIXED
    ============================================================ */
 
 /* ============ 1. TOKENS ============ */
@@ -183,7 +183,7 @@ a:hover {
     box-shadow: 0 0 12px var(--blue-glow);
 }
 
-/* ============ 3. HEADER — TRANSPARENT FLOATING ============ */
+/* ============ 3. HEADER ============ */
 .hd {
     position: sticky;
     top: 0;
@@ -238,6 +238,7 @@ a:hover {
     transition: all var(--t);
     border-radius: var(--r-full);
     min-width: 0;
+    max-width: 100%;
 }
 
 .brand:hover {
@@ -260,6 +261,7 @@ a:hover {
     flex-direction: column;
     gap: 1px;
     min-width: 0;
+    overflow: hidden;
 }
 
 .brand > span > span {
@@ -437,6 +439,7 @@ a:hover {
     position: relative;
     overflow: hidden;
     white-space: nowrap;
+    text-align: center;
 }
 
 .btn:hover {
@@ -496,7 +499,7 @@ a:hover {
     box-shadow: 0 8px 20px -6px var(--olive-glow);
 }
 
-/* ============ 5. HERO — FULL SCREEN, BG VISIBLE ============ */
+/* ============ 5. HERO ============ */
 .hero {
     position: relative;
     min-height: 100vh;
@@ -546,6 +549,12 @@ a:hover {
     z-index: 2;
     text-align: center;
     padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
 }
 
 .hero-badge {
@@ -568,6 +577,9 @@ a:hover {
     animation: rise .8s var(--ease-out) both;
     line-height: 1.4;
     max-width: 100%;
+    text-align: center;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 .hero-badge .icon {
@@ -604,6 +616,8 @@ a:hover {
     text-shadow: 0 2px 24px rgba(255, 255, 255, .95),
                  0 0 60px rgba(255, 255, 255, .85);
     animation: rise .9s var(--ease-out) .05s both;
+    text-align: center;
+    width: 100%;
 }
 
 .hero h1 em {
@@ -621,6 +635,8 @@ a:hover {
     text-shadow: 0 1px 16px rgba(255, 255, 255, .95),
                  0 0 40px rgba(255, 255, 255, .8);
     animation: rise .9s var(--ease-out) .1s both;
+    text-align: center;
+    width: 100%;
 }
 
 .hero .acts {
@@ -628,7 +644,9 @@ a:hover {
     gap: 12px;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
     animation: rise .9s var(--ease-out) .15s both;
+    width: 100%;
 }
 
 .hero .acts .btn .icon {
@@ -834,6 +852,7 @@ a:hover {
 
 .path li {
     display: flex;
+    min-width: 0;
 }
 
 .path a {
@@ -928,6 +947,7 @@ a:hover {
     position: relative;
     overflow: hidden;
     box-shadow: var(--sh-xs);
+    min-width: 0;
 }
 
 .cat::before {
@@ -1048,11 +1068,22 @@ a:hover {
     align-items: stretch;
 }
 
+/* ---------- Wrapper (grid item) ---------- */
+.spw {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+    height: 100%;
+}
+
+/* ---------- Card (link / nolink) ---------- */
 .sp .nolink,
 .sp a {
     display: flex;
     flex-direction: column;
     height: 100%;
+    width: 100%;
     text-decoration: none;
     color: var(--ink);
     background: var(--white);
@@ -1062,12 +1093,17 @@ a:hover {
     position: relative;
     transition: all var(--t-slow);
     box-shadow: var(--sh-xs);
+    cursor: pointer;
 }
 
 .sp a:hover {
     border-color: var(--olive);
     box-shadow: var(--sh-lg), var(--glow-olive);
     transform: translateY(-6px);
+}
+
+.sp .nolink {
+    cursor: default;
 }
 
 .sp .ph {
@@ -1119,7 +1155,6 @@ a:hover {
 }
 
 .sp b {
-    display: block;
     color: var(--ink);
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
     font-size: 17px;
@@ -1153,6 +1188,72 @@ a:hover {
     letter-spacing: .02em;
 }
 
+/* ---------- Admin overlay ---------- */
+.adm-ov {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 4px;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity var(--t);
+}
+
+.spw:hover .adm-ov,
+.adm-ov:focus-within {
+    opacity: 1;
+}
+
+.adm-ov button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--sh-sm);
+    transition: all var(--t);
+    padding: 0;
+}
+
+.adm-ov button:hover {
+    background: var(--olive);
+    border-color: var(--olive);
+    color: var(--ink);
+    transform: scale(1.1);
+}
+
+/* ---------- Add new species button ---------- */
+.spadd {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px;
+    border: 2px dashed var(--line-2);
+    background: transparent;
+    border-radius: var(--r-lg);
+    color: var(--ink-2);
+    font: 700 15px/1.5 'Noto Sans Myanmar', system-ui, sans-serif;
+    cursor: pointer;
+    transition: all var(--t);
+    min-height: 80px;
+}
+
+.spadd:hover {
+    border-color: var(--olive);
+    color: var(--olive-dark);
+    background: var(--olive-soft);
+}
+
 /* ============ 10. ABOUT ============ */
 .about-split {
     display: grid;
@@ -1172,8 +1273,10 @@ a:hover {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: flex-start;
     position: relative;
     overflow: hidden;
+    min-width: 0;
 }
 
 .about-left::before {
@@ -1190,6 +1293,7 @@ a:hover {
 .about-left > * {
     position: relative;
     z-index: 1;
+    max-width: 100%;
 }
 
 .about-left .eyebrow {
@@ -1253,6 +1357,7 @@ a:hover {
     gap: 4px;
     justify-content: center;
     background: var(--white);
+    min-width: 0;
 }
 
 .about-stat {
@@ -1279,6 +1384,7 @@ a:hover {
     -webkit-text-fill-color: transparent;
     flex-shrink: 0;
     min-width: 2.4em;
+    text-align: left;
 }
 
 .about-stat .lbl {
@@ -1287,6 +1393,7 @@ a:hover {
     line-height: 1.7;
     font-weight: 500;
     min-width: 0;
+    flex: 1;
 }
 
 .about-stat .lbl b {
@@ -1417,6 +1524,7 @@ a:hover {
     line-height: 1.5;
     box-shadow: var(--sh-xs);
     flex-wrap: wrap;
+    max-width: 100%;
 }
 
 .crumb a {
@@ -1461,6 +1569,7 @@ a:hover {
 .meta button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     background: var(--white);
     border: 1.5px solid var(--line-2);
@@ -1475,6 +1584,7 @@ a:hover {
     text-transform: uppercase;
     transition: all var(--t);
     box-shadow: var(--sh-xs);
+    line-height: 1.4;
 }
 
 .meta button:hover {
@@ -1507,6 +1617,7 @@ a:hover {
 .layout.has-toc > .prose {
     padding: 64px 56px 64px 0;
     max-width: none;
+    min-width: 0;
 }
 
 .layout.has-toc > .prose > * {
@@ -1622,6 +1733,10 @@ a:hover {
 }
 
 /* ============ 14. PROSE ============ */
+.prose {
+    min-width: 0;
+}
+
 .prose > * + * {
     margin-top: 1.3em;
 }
@@ -1690,7 +1805,7 @@ a:hover {
     line-height: 1.5;
 }
 
-/* ============ FIGURE ============ */
+/* FIGURE */
 .prose figure {
     margin: 2em 0;
     text-align: center;
@@ -1736,7 +1851,7 @@ a:hover {
     margin-inline: auto;
 }
 
-/* ============ CARDS — 3-COLUMN GRID ============ */
+/* CARDS — PROSE */
 .prose .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1845,6 +1960,7 @@ a:hover {
     border-top: 1px solid var(--line);
     padding-top: 14px;
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    position: relative;
 }
 
 .prose .cards .card .go::after {
@@ -1858,6 +1974,8 @@ a:hover {
     content: "→";
     transition: transform var(--t);
     color: var(--olive);
+    position: static;
+    order: -1;
 }
 
 .prose .cards .card:hover .go {
@@ -1868,7 +1986,7 @@ a:hover {
     transform: translateX(6px);
 }
 
-/* ============ LISTS ============ */
+/* LISTS */
 .prose ol,
 .prose ul {
     padding-left: 0;
@@ -1918,7 +2036,7 @@ a:hover {
     box-shadow: 0 4px 12px -4px var(--blue-glow);
 }
 
-/* ============ TABLES ============ */
+/* TABLES */
 .tw {
     overflow-x: auto;
     border-radius: var(--r);
@@ -1926,6 +2044,7 @@ a:hover {
     background: var(--white);
     box-shadow: var(--sh-xs);
     -webkit-overflow-scrolling: touch;
+    max-width: 100%;
 }
 
 .prose table {
@@ -1961,7 +2080,7 @@ a:hover {
     background: var(--sky-soft);
 }
 
-/* ============ BLOCKQUOTE ============ */
+/* BLOCKQUOTE */
 .prose blockquote {
     margin: 2em 0;
     padding: 28px 36px;
@@ -1988,7 +2107,7 @@ a:hover {
     opacity: .5;
 }
 
-/* ============ FIGS ============ */
+/* FIGS */
 .figs {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -2080,6 +2199,7 @@ a:hover {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    position: relative;
 }
 
 .card .go::after {
@@ -2091,6 +2211,8 @@ a:hover {
 .card .go::before {
     content: "→";
     transition: transform var(--t);
+    position: static;
+    order: -1;
 }
 
 .card:hover .go::before {
@@ -2125,6 +2247,7 @@ a:hover {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
 }
 
 .pager a::before {
@@ -2197,6 +2320,7 @@ a:hover {
     line-height: 1.4;
     max-width: 800px;
     margin-inline: auto;
+    text-align: left;
 }
 
 .rel .rl {
@@ -2223,6 +2347,7 @@ a:hover {
     gap: 12px;
     box-shadow: var(--sh-xs);
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    min-width: 0;
 }
 
 .rel a::before {
@@ -2255,6 +2380,7 @@ a:hover {
     border-radius: var(--r-xl);
     padding: clamp(28px, 4vw, 48px);
     box-shadow: var(--sh-md);
+    width: 100%;
 }
 
 .form label {
@@ -2662,6 +2788,8 @@ a:hover {
     z-index: 40;
     transition: all var(--t);
     box-shadow: 0 12px 32px -8px var(--blue-glow);
+    align-items: center;
+    justify-content: center;
 }
 
 #top:hover {
@@ -2672,7 +2800,7 @@ a:hover {
 }
 
 #top.show {
-    display: block;
+    display: flex;
     animation: rise .3s var(--ease-out);
 }
 
@@ -3048,7 +3176,7 @@ a:hover {
         grid-template-columns: 1fr;
         gap: 0;
         max-width: 100%;
-        margin-inline: 0;
+        /* margin-inline: 0; */
     }
 
     .prose,
@@ -3212,7 +3340,7 @@ a:hover {
     }
 }
 
-/* ---------- Large Phone / Small Tablet (561px – 768px) ---------- */
+/* ---------- Large Phone / Small Tablet (769px – 820px) ---------- */
 @media (max-width: 820px) {
     .fg {
         grid-template-columns: 1fr 1fr;
@@ -3240,6 +3368,7 @@ a:hover {
     }
 }
 
+/* ---------- Large Phone (≤ 768px) ---------- */
 @media (max-width: 768px) {
     :root {
         --fs: 16px;
@@ -3467,7 +3596,7 @@ a:hover {
     }
 }
 
-/* ---------- Phone (481px – 560px) ---------- */
+/* ---------- Phone (481px – 640px) ---------- */
 @media (max-width: 640px) {
     .form .row {
         grid-template-columns: 1fr;
@@ -3504,6 +3633,7 @@ a:hover {
     }
 }
 
+/* ---------- Phone (≤ 560px) ---------- */
 @media (max-width: 560px) {
     :root {
         --sp-6: 20px;
@@ -4364,6 +4494,7 @@ a:hover {
     gap: 20px;
     height: 100%;
     justify-content: center;
+    align-items: flex-start;
 }
 
 .signin-badge {
@@ -4423,6 +4554,7 @@ a:hover {
     display: flex;
     flex-direction: column;
     gap: 14px;
+    width: 100%;
 }
 
 .signin-features li {
@@ -4458,6 +4590,7 @@ a:hover {
     font-size: 12px;
     color: rgba(255, 255, 255, .6);
     letter-spacing: .04em;
+    width: 100%;
 }
 
 .signin-form-wrap {
@@ -4741,6 +4874,7 @@ a:hover {
     gap: 20px;
     height: 100%;
     justify-content: center;
+    align-items: flex-start;
 }
 
 .contact-badge {
@@ -4800,6 +4934,7 @@ a:hover {
     display: flex;
     flex-direction: column;
     gap: 18px;
+    width: 100%;
 }
 
 .contact-info li {
@@ -4839,6 +4974,7 @@ a:hover {
     gap: 2px;
     padding-top: 2px;
     min-width: 0;
+    flex: 1;
 }
 
 .contact-info b {
@@ -4866,6 +5002,7 @@ a:hover {
     font-size: 12px;
     color: rgba(255, 255, 255, .6);
     letter-spacing: .04em;
+    width: 100%;
 }
 
 .contact-form-wrap {

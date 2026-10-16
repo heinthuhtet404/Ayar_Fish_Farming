@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="assets/responsive.css">
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>ငါးကန်သန့်ရှင်းရေးအချက်(၅)🐟🐟</title>
+	<title>ငါးကန်သန့်ရှင်းရေးအချက်(၅)</title>
 	<style type="text/css">
 		*{
 			margin: 0px;
@@ -70,7 +70,7 @@
 </head>
 <body bgcolor="lightblue" class="site-page">
 		<header>
-			<h1>ငါးကန်သန့်ရှင်းရေးအချက်(၅)🐟🐟</h1>
+			<h1>ငါးကန်သန့်ရှင်းရေးအချက်(၅)</h1>
 		</header>
 		<section>
 			<div class="content">

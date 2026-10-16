@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>မြေဩဇာထည့်သွင်းခြင်း🍂🍂</title>
+    <title>မြေဩဇာထည့်သွင်းခြင်း</title>
     <link rel="stylesheet" href="pj.css">
     
 </head>
@@ -15,7 +15,7 @@
     <!--Gallary-->
 
     <div class="gallary" id="Gallary">
-        <h1 align="center"><span>မြေဩဇာထည့်သွင်းခြင်း🍂🍂</span></h1>
+        <h1 align="center"><span>မြေဩဇာထည့်သွင်းခြင်း</span></h1>
         <h2 style="padding-left: 20px;">ငါးမွေးမြူရေးကန်တွေ ပြင်ဆင်ရာမှာ ဘာကြောင့် (Fertilizer) ထည့်သွင်းပါသလဲ။</h2>
         <h3 style="text-indent: 50px; padding-left: 20px;">ကန်ရေအရည်အသွေးမြင့်မားစေဖို့သော်လည်းကောင်း၊ ကန်ထဲမှာ သဘာဝအစာများ ပေါများစေဖို့အတွက်သော်လည်းကောင်း သဘာဝမြေဩဇာနဲ့ ဓာတ်မြေဩဇာများကို ထည့်သွင်းကြပါတယ်။</h3>
 

@@ -31,10 +31,10 @@ $steps_href = ['pond-site-selection.php', 'pond-construction.php', 'fertilizer.p
             <button class="btn olive" type="submit" <?= ed('hero_search_btn') ?>><?= h(T('hero_search_btn')) ?></button>
         </form>
     </div>
-    <div class="scroll-cue">
+    <!-- <div class="scroll-cue">
         <span>Scroll</span>
         <div class="scroll-cue-line"></div>
-    </div>
+    </div> -->
 </section>
 
 <!-- PATH -->

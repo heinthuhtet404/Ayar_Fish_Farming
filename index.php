@@ -77,9 +77,9 @@ $steps_href = ['pond-site-selection.php', 'pond-construction.php', 'fertilizer.p
             <?php endif; ?>
         </div>
         <div class="cats rv-stagger">
-            <?php foreach ($CATS as $i => $c): ?>
+            <?php foreach (($CATS ?? []) as $i => $c): ?>
                 <div class="cat" id="c<?= $i ?>">
-                    <div class="ic"><?= h($c['icon']) ?></div>
+                    <!-- <div class="ic"><?= h($c['icon']) ?></div> -->
                     <h3><?= h($c['title']) ?></h3>
                     <p><?= h($c['desc']) ?></p>
                     <ul>

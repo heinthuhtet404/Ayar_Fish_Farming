@@ -15,7 +15,7 @@ if ($adm && !function_exists('admin_csrf')) {
 function on($f)
 {
     global $file;
-    return $file === $f ? ' on' : '';
+    return $file === $f ? ' class="on"' : '';
 }
 
 /**
@@ -82,18 +82,18 @@ function cat_icon($data_icon)
 <body class="<?= $adm ? 'admin' : '' ?>">
 
     <?php if ($adm): ?>
-    <div class="abar">
-        <b><?= icon('settings', 16) ?> Admin</b>
-        <a href="admin/index.php">Dashboard</a>
-        <a href="admin/index.php?s=pages">စာမျက်နှာများ</a>
-        <span class="grow"></span>
-        <span id="a-msg"></span>
-        <span class="ahint"><?= icon('info', 14) ?> ပြင်လိုသော စာသား/ပုံကို နှိပ်ပါ</span>
-        <button type="button" id="a-edit"><?= icon('file-text', 14) ?> ဒီစာမျက်နှာကို ပြင်မည်</button>
-        <button type="button" id="a-save" hidden><?= icon('check-circle', 14) ?> သိမ်းမည်</button>
-        <button type="button" id="a-cancel" hidden>မလုပ်တော့ပါ</button>
-        <a href="admin/logout.php"><?= icon('log-out', 14) ?> Logout</a>
-    </div>
+        <div class="abar">
+            <b><?= icon('settings', 16) ?> Admin</b>
+            <a href="admin/index.php">Dashboard</a>
+            <a href="admin/index.php?s=pages">စာမျက်နှာများ</a>
+            <span class="grow"></span>
+            <span id="a-msg"></span>
+            <span class="ahint"><?= icon('info', 14) ?> ပြင်လိုသော စာသား/ပုံကို နှိပ်ပါ</span>
+            <button type="button" id="a-edit"><?= icon('file-text', 14) ?> ဒီစာမျက်နှာကို ပြင်မည်</button>
+            <button type="button" id="a-save" hidden><?= icon('check-circle', 14) ?> သိမ်းမည်</button>
+            <button type="button" id="a-cancel" hidden>မလုပ်တော့ပါ</button>
+            <a href="admin/logout.php"><?= icon('log-out', 14) ?> Logout</a>
+        </div>
     <?php endif; ?>
 
     <a class="skip" href="#main" <?= ed('skip_link') ?>><?= h(T('skip_link')) ?></a>
@@ -105,9 +105,10 @@ function cat_icon($data_icon)
                 <a class="brand" href="index.php">
                     <!-- <img src="<?= h(IMG('logo')) ?>" alt="" <?= edimg('logo') ?>> -->
                     <span>
-                        <span<?= ed('brand_name') ?>><?= h(T('brand_name')) ?></span>
-                        <small<?= ed('brand_sub') ?>><?= h(T('brand_sub')) ?></small>
+                        <span<?= ed('brand_name') ?>><?= h(T('brand_name')) ?>
                     </span>
+                    <small<?= ed('brand_sub') ?>><?= h(T('brand_sub')) ?></small>
+                        </span>
                 </a>
                 <button class="menu-btn" id="mb" aria-label="မီနူး" aria-expanded="false">
                     <?= icon('menu', 20) ?>
@@ -127,8 +128,11 @@ function cat_icon($data_icon)
                     </div>
                     <a href="fish-species.php" <?= on('fish-species.php') ?><?= ed('nav_species') ?>><?= h(T('nav_species')) ?></a>
                     <!-- <a href="fish-gallery.php" <?= on('fish-gallery.php') ?><?= ed('nav_gallery') ?>><?= h(T('nav_gallery')) ?></a> -->
+                    <a href="pdfs.php" <?= on('pdfs.php') ?>>
+                        PDF စာကြည့်တိုက်
+                    </a>
                     <a href="about.php" <?= on('about.php') ?><?= ed('nav_about') ?>><?= h(T('nav_about')) ?></a>
-                    <a class="btn" href="contact.php" <?= ed('nav_contact') ?>><?= h(T('nav_contact')) ?></a>
+                    <a class="btn" href="contact.php" <?= on('contact.php') ?><?= ed('nav_contact') ?>><?= h(T('nav_contact')) ?></a>
                 </nav>
             </div>
         </div>

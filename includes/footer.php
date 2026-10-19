@@ -58,6 +58,7 @@ endif; ?>
                     <a href="about.php" <?= ed('footer_about') ?>><?= h(T('footer_about')) ?></a>
                     <a href="contact.php" <?= ed('footer_contact') ?>><?= h(T('footer_contact')) ?></a>
                     <a href="sign-in.php" <?= ed('footer_signin') ?>><?= h(T('footer_signin')) ?></a>
+                    <a href="/pdfs.php" >PDF စာကြည့်တိုက်</a>
                 </div>
             </div>
             <div class="fb">

@@ -1503,7 +1503,7 @@ a:hover {
 .ph-hero .wrap {
     position: relative;
     z-index: 1;
-    padding: clamp(56px, 7vw, 88px) 0 clamp(40px, 5vw, 64px);
+    padding: clamp(42px, 5vw, 66px) 0 clamp(30px, 4vw, 48px);
     max-width: 1000px;
 }
 
@@ -1638,7 +1638,7 @@ a:hover {
 
 .layout.no-toc > .prose,
 .layout.solo > .prose {
-    padding: 64px 0;
+    padding: 0 0 64px 0;
     max-width: 1100px;
     margin-inline: auto;
     background: transparent;
@@ -1759,7 +1759,7 @@ a:hover {
 .prose h2 {
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
     font-size: clamp(24px, 3vw, 32px);
-    margin-top: 2.4em;
+    margin-top: 2em;
     margin-bottom: 20px;
     padding: 20px 0 16px;
     border-top: 2px solid var(--line);
@@ -2095,7 +2095,7 @@ a:hover {
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
 }
 
-.prose blockquote::before {
+/* .prose blockquote::before {
     content: """;
     position: absolute;
     top: -8px;
@@ -2105,7 +2105,7 @@ a:hover {
     color: var(--olive);
     line-height: 1;
     opacity: .5;
-}
+} */
 
 /* FIGS */
 .figs {
@@ -2814,6 +2814,7 @@ a:hover {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 20px;
+    align-items: stretch;
 }
 
 .gal figure {
@@ -2824,6 +2825,9 @@ a:hover {
     overflow: hidden;
     transition: all var(--t-slow);
     box-shadow: var(--sh-xs);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
 .gal figure:hover {
@@ -2832,11 +2836,26 @@ a:hover {
     transform: translateY(-6px);
 }
 
+/* --- KEY FIX: fixed aspect-ratio so every image has the SAME shape --- */
+.gal a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    background: var(--sky-soft);
+    flex-shrink: 0;
+}
+
 .gal img {
     width: 100%;
-    height: 200px;
+    height: 100%;
     object-fit: cover;
+    object-position: center;
     transition: transform var(--t-slow);
+    display: block;
 }
 
 .gal figure:hover img {
@@ -2849,10 +2868,10 @@ a:hover {
     color: var(--ink-2);
     font-weight: 500;
     line-height: 1.7;
-}
-
-.gal a {
-    color: var(--ink);
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-height: 3.4em;
 }
 
 /* ============ 26. PAGE HEADER ============ */
@@ -5197,4 +5216,348 @@ a:hover {
         grid-template-columns: 1fr;
         gap: 0;
     }
+}
+
+/* ============ 36. PDF LIBRARY ============ */
+.pg-pdfs { padding: clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 100px); }
+
+/* ----- Empty state ----- */
+.pdf-empty {
+    text-align: center;
+    padding: clamp(56px, 8vw, 96px) clamp(24px, 4vw, 48px);
+    background: var(--white);
+    border: 2px dashed var(--line-2);
+    border-radius: var(--r-xl);
+    margin: 32px auto;
+    max-width: 640px;
+}
+.pdf-empty-ic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    background: linear-gradient(135deg, var(--blue-soft), var(--olive-soft));
+    border-radius: 50%;
+    color: var(--blue);
+    margin-bottom: 20px;
+}
+.pdf-empty h2 {
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-size: clamp(20px, 3vw, 26px);
+    color: var(--ink);
+    margin: 0 0 8px;
+    font-weight: 800;
+}
+.pdf-empty p {
+    color: var(--body);
+    font-size: 15.5px;
+    line-height: 1.75;
+    margin: 0 0 24px;
+    max-width: 32em;
+    margin-inline: auto;
+}
+.pdf-empty .btn { margin-top: 8px; }
+
+/* ----- Filter bar ----- */
+.pdf-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+}
+.pdf-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--white);
+    border: 1.5px solid var(--line-2);
+    border-radius: var(--r-full);
+    color: var(--ink-2);
+    font: 600 14px/1.4 'Noto Sans Myanmar', system-ui, sans-serif;
+    cursor: pointer;
+    transition: all var(--t);
+}
+.pdf-chip:hover {
+    border-color: var(--olive);
+    color: var(--olive-dark);
+    background: var(--olive-soft);
+}
+.pdf-chip.on {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+    box-shadow: 0 6px 16px -6px var(--blue-glow);
+}
+.pdf-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    background: rgba(22, 41, 61, .08);
+    border-radius: var(--r-full);
+    font: 800 11px/1 'Plus Jakarta Sans', system-ui;
+    color: currentColor;
+}
+.pdf-chip.on .pdf-count {
+    background: rgba(255, 255, 255, .25);
+}
+
+/* ----- Grid ----- */
+.pdf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+.pdf-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--sh-xs);
+    transition: all var(--t-slow);
+    position: relative;
+}
+.pdf-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--olive));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-slow);
+    z-index: 2;
+}
+.pdf-card:hover {
+    border-color: var(--olive);
+    box-shadow: var(--sh-lg), var(--glow-olive);
+    transform: translateY(-6px);
+}
+.pdf-card:hover::before { transform: scaleX(1); }
+.pdf-card[hidden] { display: none !important; }
+
+/* Cover */
+.pdf-cover {
+    aspect-ratio: 4 / 3;
+    background: var(--sky-soft);
+    overflow: hidden;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+}
+.pdf-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--t-slow);
+}
+.pdf-card:hover .pdf-cover img { transform: scale(1.05); }
+
+.pdf-cover-ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--blue);
+    background:
+        linear-gradient(135deg, var(--blue-soft) 0%, var(--olive-soft) 100%);
+}
+.pdf-cover-ph svg { opacity: .7; }
+.pdf-cover-ph span {
+    font: 800 12px/1 'Plus Jakarta Sans', system-ui;
+    letter-spacing: .24em;
+    color: var(--blue-dark);
+    opacity: .8;
+}
+
+/* Body */
+.pdf-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+.pdf-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+.pdf-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--olive-soft);
+    border: 1px solid var(--olive-light);
+    border-radius: var(--r-full);
+    font: 800 10.5px/1.4 'Noto Sans Myanmar', system-ui;
+    letter-spacing: .06em;
+    color: var(--olive-dark);
+    text-transform: uppercase;
+}
+.pdf-size,
+.pdf-pages {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+.pdf-size::before,
+.pdf-pages::before {
+    content: "·";
+    margin-right: 6px;
+    color: var(--muted-2);
+}
+.pdf-title {
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0;
+    padding: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.pdf-desc {
+    font-size: 14px;
+    color: var(--body);
+    line-height: 1.7;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+.pdf-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.pdf-date {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+.pdf-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: var(--r-full);
+    font: 700 11.5px/1.3 'Noto Sans Myanmar', system-ui;
+    text-decoration: none;
+    border: 1.5px solid;
+    transition: all var(--t);
+    cursor: pointer;
+    white-space: nowrap;
+}
+.pdf-btn svg { stroke-width: 2.2; flex-shrink: 0; }
+.pdf-btn-view {
+    background: var(--white);
+    color: var(--blue-dark);
+    border-color: var(--line-2);
+}
+.pdf-btn-view:hover {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+    color: var(--blue-dark);
+    transform: translateY(-1px);
+}
+.pdf-btn-dl {
+    background: var(--olive);
+    color: var(--ink);
+    border-color: var(--olive);
+}
+.pdf-btn-dl:hover {
+    background: var(--olive-dark);
+    color: var(--white);
+    border-color: var(--olive-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px var(--olive-glow);
+}
+.pdf-btn-na {
+    background: var(--sky);
+    color: var(--muted);
+    border-color: var(--line);
+    cursor: not-allowed;
+    opacity: .7;
+}
+.pdf-none-msg {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    padding: 48px 20px;
+    font-style: italic;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 768px) {
+    .pdf-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 18px;
+    }
+    .pdf-body { padding: 18px 18px 20px; }
+    .pdf-title { font-size: 15.5px; }
+    .pdf-desc { font-size: 13.5px; }
+}
+
+@media (max-width: 560px) {
+    .pdf-grid { grid-template-columns: 1fr; gap: 16px; }
+    .pdf-cover { aspect-ratio: 16 / 10; }
+    .pdf-filter {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 16px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .pdf-filter::-webkit-scrollbar { display: none; }
+    .pdf-chip { flex-shrink: 0; }
+    .pdf-foot {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .pdf-actions { width: 100%; }
+    .pdf-btn { flex: 1; justify-content: center; }
+    .pdf-empty { padding: 48px 20px; }
+    .pdf-empty-ic { width: 72px; height: 72px; }
+}
+
+@media (max-width: 420px) {
+    .pdf-empty h2 { font-size: 18px; }
+    .pdf-empty p { font-size: 14.5px; }
+    .pdf-actions { flex-direction: column; }
+    .pdf-btn { width: 100%; }
 }

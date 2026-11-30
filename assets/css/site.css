@@ -1,5 +1,5 @@
 /* ============================================================
-   AYAR FISH FARMING — FINAL POLISHED UI
+   AYAR FISH FARMING — FINAL POLISHED UI (v2)
    Light • Airy • Myanmar-optimized • Professional SVG icons
    Palette: #c0c960 olive • #eaf3fc sky • #60a1d9 blue
    FULLY RESPONSIVE — 320px to 1920px+ • ALIGNMENT FIXED
@@ -25,9 +25,9 @@
 
     --ink: #16293d;
     --ink-2: #2f4a63;
-    --body: #526b82;
-    --muted: #7a90a5;
-    --muted-2: #a6b8c9;
+    --body: #4d6478;
+    --muted: #6d8298;
+    --muted-2: #a0b2c4;
 
     --white: #ffffff;
     --bg: #f7fbff;
@@ -76,6 +76,9 @@
     --t-slow: 460ms var(--ease-out);
 
     --header-h: 104px;
+    --header-h-scrolled: 88px;
+    --header-h-mobile: 84px;
+    --header-h-mobile-scrolled: 76px;
 }
 
 /* ============ 2. BASE ============ */
@@ -87,7 +90,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: calc(var(--header-h) + 8px);
     -webkit-text-size-adjust: 100%;
 }
 
@@ -105,6 +108,7 @@ body {
     -moz-osx-font-smoothing: grayscale;
     overflow-wrap: break-word;
     word-break: normal;
+    text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4, h5 {
@@ -147,6 +151,15 @@ a:hover {
     outline: 3px solid var(--olive);
     outline-offset: 3px;
     border-radius: var(--r-xs);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--olive);
+    outline-offset: 3px;
 }
 
 .wrap {
@@ -203,7 +216,7 @@ a:hover {
 }
 
 .hd.scrolled .hd-inner {
-    background: rgba(255, 255, 255, .88);
+    background: rgba(255, 255, 255, .92);
     backdrop-filter: saturate(180%) blur(24px);
     -webkit-backdrop-filter: saturate(180%) blur(24px);
     box-shadow: var(--sh-md);
@@ -215,7 +228,7 @@ a:hover {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    background: rgba(255, 255, 255, .65);
+    background: rgba(255, 255, 255, .72);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     border: 1px solid rgba(255, 255, 255, .7);
@@ -321,6 +334,11 @@ a:hover {
     box-shadow: 0 4px 12px -4px var(--blue-glow);
 }
 
+.nav a.on:hover {
+    color: var(--white);
+    background: var(--blue-dark);
+}
+
 .nav > a.btn {
     margin-left: 6px;
     padding: 11px 22px;
@@ -411,6 +429,7 @@ a:hover {
     flex-shrink: 0;
     z-index: 55;
     box-shadow: var(--sh-sm);
+    line-height: 1;
 }
 
 .menu-btn:hover {
@@ -1068,7 +1087,6 @@ a:hover {
     align-items: stretch;
 }
 
-/* ---------- Wrapper (grid item) ---------- */
 .spw {
     display: flex;
     flex-direction: column;
@@ -1077,7 +1095,6 @@ a:hover {
     height: 100%;
 }
 
-/* ---------- Card (link / nolink) ---------- */
 .sp .nolink,
 .sp a {
     display: flex;
@@ -1108,7 +1125,7 @@ a:hover {
 
 .sp .ph {
     aspect-ratio: 4/3;
-    background: var(--white);
+    background: linear-gradient(135deg, var(--sky-soft) 0%, var(--white) 100%);
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -1188,7 +1205,7 @@ a:hover {
     letter-spacing: .02em;
 }
 
-/* ---------- Admin overlay ---------- */
+/* Admin overlay */
 .adm-ov {
     position: absolute;
     top: 8px;
@@ -1230,7 +1247,6 @@ a:hover {
     transform: scale(1.1);
 }
 
-/* ---------- Add new species button ---------- */
 .spadd {
     grid-column: 1 / -1;
     display: flex;
@@ -1662,7 +1678,7 @@ a:hover {
 
 .layout.has-toc > .toc b {
     position: sticky;
-    top: 108px;
+    top: calc(var(--header-h) + 4px);
     background: var(--sky);
     z-index: 2;
     margin: -4px 0 14px;
@@ -2095,18 +2111,6 @@ a:hover {
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
 }
 
-/* .prose blockquote::before {
-    content: """;
-    position: absolute;
-    top: -8px;
-    left: 12px;
-    font-size: 60px;
-    font-family: Georgia, serif;
-    color: var(--olive);
-    line-height: 1;
-    opacity: .5;
-} */
-
 /* FIGS */
 .figs {
     display: grid;
@@ -2481,7 +2485,7 @@ a:hover {
 
 .search-msg {
     position: fixed;
-    top: 104px;
+    top: calc(var(--header-h) + 4px);
     left: 50%;
     transform: translateX(-50%) translateY(0);
     padding: 16px 28px;
@@ -2790,6 +2794,7 @@ a:hover {
     box-shadow: 0 12px 32px -8px var(--blue-glow);
     align-items: center;
     justify-content: center;
+    line-height: 1;
 }
 
 #top:hover {
@@ -2836,7 +2841,6 @@ a:hover {
     transform: translateY(-6px);
 }
 
-/* --- KEY FIX: fixed aspect-ratio so every image has the SAME shape --- */
 .gal a {
     display: block;
     color: var(--ink);
@@ -2989,7 +2993,7 @@ a:hover {
 }
 
 .admin-mode .search-msg {
-    top: 156px;
+    top: calc(var(--header-h) + 52px);
 }
 
 /* ============ 30. ICON ADJUSTMENTS ============ */
@@ -3110,7 +3114,7 @@ a:hover {
 /* ---------- Tablet Portrait (769px – 960px) ---------- */
 @media (max-width: 960px) {
     html {
-        scroll-padding-top: 88px;
+        scroll-padding-top: calc(var(--header-h-mobile) + 8px);
     }
 
     .menu-btn {
@@ -3118,7 +3122,7 @@ a:hover {
     }
 
     .hd-inner {
-        background: rgba(255, 255, 255, .95);
+        background: rgba(255, 255, 255, .96);
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
         border-radius: var(--r);
@@ -3139,7 +3143,7 @@ a:hover {
         border-radius: var(--r);
         border: 1px solid var(--line);
         box-shadow: var(--sh-lg);
-        max-height: calc(100vh - 120px);
+        max-height: calc(100dvh - 120px);
         overflow-y: auto;
         gap: 4px;
         margin-left: 0;
@@ -3195,7 +3199,6 @@ a:hover {
         grid-template-columns: 1fr;
         gap: 0;
         max-width: 100%;
-        /* margin-inline: 0; */
     }
 
     .prose,
@@ -3285,7 +3288,7 @@ a:hover {
         min-height: 90vh;
         min-height: 90svh;
         min-height: 90dvh;
-        margin-top: -88px;
+        margin-top: calc(-1 * var(--header-h-mobile));
         padding: 130px 0 80px;
     }
 
@@ -3400,7 +3403,7 @@ a:hover {
 
     .hero {
         padding: 120px 0 70px;
-        margin-top: -84px;
+        margin-top: calc(-1 * var(--header-h-mobile));
     }
 
     .hero h1 {
@@ -3472,11 +3475,6 @@ a:hover {
     .prose blockquote {
         padding: 20px 24px;
         font-size: 1em;
-    }
-
-    .prose blockquote::before {
-        font-size: 48px;
-        left: 8px;
     }
 
     .prose .cards {
@@ -3566,10 +3564,6 @@ a:hover {
     .gal {
         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
         gap: 16px;
-    }
-
-    .gal img {
-        height: 170px;
     }
 
     .rel .rl {
@@ -3666,7 +3660,7 @@ a:hover {
 
     .hero {
         padding: 110px 0 60px;
-        margin-top: -80px;
+        margin-top: calc(-1 * var(--header-h-mobile));
     }
 
     .hero .wrap {
@@ -3850,10 +3844,6 @@ a:hover {
         border-left-width: 3px;
     }
 
-    .prose blockquote::before {
-        font-size: 42px;
-    }
-
     .prose td,
     .prose th {
         padding: 10px 12px;
@@ -3946,10 +3936,6 @@ a:hover {
 
     .gal {
         grid-template-columns: 1fr;
-    }
-
-    .gal img {
-        height: 200px;
     }
 
     .pager {
@@ -4075,7 +4061,7 @@ a:hover {
     }
 
     .search-msg {
-        top: 88px;
+        top: calc(var(--header-h-mobile) + 4px);
         font-size: 12px;
         padding: 12px 20px;
     }
@@ -4107,7 +4093,6 @@ a:hover {
 
     .hero {
         padding: 100px 0 50px;
-        margin-top: -76px;
     }
 
     .hero h1 {
@@ -5541,9 +5526,13 @@ a:hover {
         padding-bottom: 16px;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
+        scroll-snap-type: x proximity;
     }
     .pdf-filter::-webkit-scrollbar { display: none; }
-    .pdf-chip { flex-shrink: 0; }
+    .pdf-chip {
+        flex-shrink: 0;
+        scroll-snap-align: start;
+    }
     .pdf-foot {
         flex-direction: column;
         align-items: flex-start;

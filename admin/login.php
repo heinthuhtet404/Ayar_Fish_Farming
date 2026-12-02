@@ -17,12 +17,12 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     $rec[]=$now;$at[$ip]=$rec;jsave('login_attempts.json',$at);$err='အမည် သို့မဟုတ် စကားဝှက် မှားနေသည်။';}
   }}}
 $_SESSION['lt']=bin2hex(random_bytes(8));
-?><!doctype html><html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+?><!doctype html><html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Admin Login | Ayar Fish Farming</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/admin.css"></head>
-<body class="lg"><main class="lgbox"><img src="../assets/img/fish-logo.svg" alt="" height="64"><h1><?=$setup?'Admin အကောင့် ဖန်တီးရန်':'Admin Login'?></h1>
-<p><?=$setup?'ပထမဆုံးအကြိမ် ဖြစ်သည့်အတွက် Admin အမည်နှင့် စကားဝှက် သတ်မှတ်ပါ။':'Website ကို စီမံခန့်ခွဲရန် ဝင်ရောက်ပါ။'?></p>
+<body class="lg"><main class="lgbox"><h1><?=$setup?'Admin အကောင့် ဖန်တီးရန်':'Admin Login'?></h1>
+<p class="lgdesc"><?=$setup?'ပထမဆုံးအကြိမ် ဖြစ်သည့်အတွက် Admin အမည်နှင့် စကားဝှက် သတ်မှတ်ပါ။':'Website ကို စီမံခန့်ခွဲရန် ဝင်ရောက်ပါ။'?></p>
 <?php if($err):?><div class="note err"><?=h($err)?></div><?php endif;?>
 <form class="form" method="post" autocomplete="off"><input type="hidden" name="t" value="<?=h($_SESSION['lt'])?>">
 <label for="u">အမည် (Username)</label><input id="u" name="u" required autofocus autocomplete="username">

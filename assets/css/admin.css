@@ -547,20 +547,29 @@
 }
 
 /* ============ 10. LOGIN PAGE ============ */
-.lg {
+html:has(body.lg),
+body.lg {
+    height: 100%;
+    margin: 0;
+}
+
+body.lg {
     min-height: 100vh;
+    min-height: 100dvh;
     display: grid;
     place-items: center;
     background:
         radial-gradient(ellipse at 30% 20%, rgba(192, 201, 96, .2), transparent 60%),
         radial-gradient(ellipse at 70% 80%, rgba(96, 161, 217, .25), transparent 60%),
         linear-gradient(135deg, var(--sky) 0%, var(--blue-soft) 100%);
-    padding: 24px;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
     position: relative;
     overflow: hidden;
+    box-sizing: border-box;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
 }
 
-.lg::before {
+body.lg::before {
     content: "";
     position: absolute;
     top: -100px;
@@ -571,7 +580,7 @@
     pointer-events: none;
 }
 
-.lg::after {
+body.lg::after {
     content: "";
     position: absolute;
     bottom: -150px;
@@ -585,14 +594,21 @@
 .lgbox {
     background: var(--white);
     border-radius: var(--r-xl);
-    padding: clamp(32px, 5vw, 48px);
-    width: min(450px, 100%);
+    padding: clamp(22px, 4vw, 36px) clamp(22px, 4.5vw, 40px);
+    width: min(420px, 100%);
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
     box-shadow: var(--sh-lg), 0 0 0 1px rgba(192, 201, 96, .15);
     text-align: center;
     position: relative;
     z-index: 1;
-    border-top: 4px solid transparent;
     background-clip: padding-box;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
 }
 
 .lgbox::before {
@@ -608,19 +624,20 @@
 
 .lgbox h1 {
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
-    font-size: 26px;
+    font-size: clamp(21px, 2.6vw, 25px);
     font-weight: 800;
-    margin: 12px 0 6px;
+    margin: 6px 0 6px;
     color: var(--ink);
     line-height: 1.4;
-    padding: 4px 0;
+    padding: 0;
+    letter-spacing: 0;
 }
 
-.lgbox p {
+.lgbox .lgdesc {
     color: var(--body);
-    margin: 0 0 24px;
-    font-size: 15px;
-    line-height: 1.8;
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    line-height: 1.7;
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
 }
 
@@ -632,40 +649,38 @@
     background: transparent;
     box-shadow: none;
     max-width: none;
-}
-
-.lgbox .form .btn {
-    width: 100%;
-    justify-content: center;
-    background: var(--blue);
-    color: var(--white);
-    margin-top: 24px;
-}
-
-.lgbox .form .btn:hover {
-    background: var(--blue-dark);
-    box-shadow: 0 12px 24px -8px var(--blue-glow);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
 }
 
 .lgbox .form label {
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--ink);
-    letter-spacing: .04em;
+    letter-spacing: .05em;
     text-transform: uppercase;
-    margin: 18px 0 6px;
+    margin: 14px 0 6px;
+    line-height: 1.5;
+}
+
+.lgbox .form label:first-of-type {
+    margin-top: 0;
 }
 
 .lgbox .form input {
     border: 1.5px solid var(--line-2);
     border-radius: var(--r-sm);
     background: var(--sky-soft);
-    padding: 14px 18px;
+    padding: 12px 16px;
     font-size: 16px;
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
     transition: all var(--t);
     width: 100%;
+    box-sizing: border-box;
+    color: var(--ink);
+    line-height: 1.5;
 }
 
 .lgbox .form input:focus {
@@ -675,14 +690,59 @@
     box-shadow: 0 0 0 4px var(--blue-glow);
 }
 
-.lgbox .back {
+.lgbox .form .btn {
+    width: 100%;
+    justify-content: center;
+    background: var(--blue);
+    color: var(--white);
     margin-top: 20px;
+    padding: 13px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    border: 0;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: all var(--t);
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.4;
+}
+
+.lgbox .form .btn:hover {
+    background: var(--blue-dark);
+    box-shadow: 0 12px 24px -8px var(--blue-glow);
+    transform: translateY(-1px);
+}
+
+.lgbox .note {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: var(--r-sm);
     font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+
+.lgbox .note.err {
+    background: #fdeceb;
+    color: #a12e2a;
+    border: 1px solid #f3c4c1;
+}
+
+.lgbox .back {
+    margin: 18px 0 0;
+    font-size: 14px;
+    font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
 }
 
 .lgbox .back a {
     color: var(--blue-dark);
     font-weight: 600;
+    text-decoration: none;
+    transition: color var(--t);
 }
 
 .lgbox .back a:hover {
@@ -690,10 +750,19 @@
 }
 
 /* ============ 11. DASHBOARD ============ */
-.dash {
+html:has(body.dash) {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body.dash {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    margin: 0;
     display: grid;
     grid-template-columns: 260px 1fr;
-    min-height: 100vh;
     background: var(--bg);
     font-size: 15.5px;
     line-height: 1.8;
@@ -707,9 +776,8 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    position: sticky;
-    top: 0;
     height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
     border-right: 1px solid rgba(255, 255, 255, .06);
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
@@ -817,6 +885,11 @@
     padding: clamp(20px, 3vw, 40px);
     min-width: 0;
     background: var(--bg);
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
 }
 
 .dtop {
@@ -1128,13 +1201,17 @@
 
 /* ============ 19. RESPONSIVE ============ */
 @media (max-width: 860px) {
-    .dash {
+    body.dash {
         grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        height: 100vh;
+        height: 100dvh;
     }
 
     .side {
         position: static;
         height: auto;
+        max-height: none;
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
@@ -1142,6 +1219,7 @@
         gap: 8px;
         border-right: 0;
         border-bottom: 1px solid rgba(255, 255, 255, .06);
+        overflow: visible;
     }
 
     .side .brand {
@@ -1171,6 +1249,8 @@
 
     .dmain {
         padding: 20px 16px;
+        height: auto;
+        overflow-y: auto;
     }
 
     .dtop h1 {
@@ -1215,9 +1295,84 @@
         padding: 6px 10px;
         font-size: 13px;
     }
+
+    body.lg {
+        padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    }
+
+    .lgbox {
+        padding: 22px 20px;
+        border-radius: var(--r-lg);
+        max-height: calc(100dvh - 24px);
+    }
+
+    .lgbox h1 {
+        font-size: 20px;
+    }
+
+    .lgbox .lgdesc {
+        font-size: 13.5px;
+        margin-bottom: 14px;
+    }
+
+    .lgbox .form label {
+        margin-top: 12px;
+    }
+
+    .lgbox .form input {
+        padding: 11px 14px;
+    }
+
+    .lgbox .form .btn {
+        margin-top: 16px;
+        padding: 12px 16px;
+    }
 }
 
-/* ============ 20. REDUCED MOTION ============ */
+/* ============ 20. SHORT VIEWPORT GUARD (no scroll) ============ */
+@media (max-height: 560px) {
+    body.lg {
+        place-items: start center;
+    }
+
+    .lgbox {
+        margin: 8px auto;
+        max-height: calc(100dvh - 16px);
+        padding: 18px 18px;
+    }
+
+    .lgbox h1 {
+        font-size: 18px;
+        margin: 2px 0 4px;
+    }
+
+    .lgbox .lgdesc {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .lgbox .form label {
+        margin-top: 10px;
+        font-size: 11.5px;
+    }
+
+    .lgbox .form input {
+        padding: 9px 12px;
+        font-size: 15px;
+    }
+
+    .lgbox .form .btn {
+        margin-top: 12px;
+        padding: 10px 14px;
+    }
+
+    .lgbox .back {
+        margin-top: 10px;
+        font-size: 13px;
+    }
+}
+
+/* ============ 21. REDUCED MOTION ============ */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::after,

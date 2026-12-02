@@ -129,7 +129,7 @@ function cat_icon($data_icon)
                     <a href="fish-species.php" <?= on('fish-species.php') ?><?= ed('nav_species') ?>><?= h(T('nav_species')) ?></a>
                     <!-- <a href="fish-gallery.php" <?= on('fish-gallery.php') ?><?= ed('nav_gallery') ?>><?= h(T('nav_gallery')) ?></a> -->
                     <a href="pdfs.php" <?= on('pdfs.php') ?>>
-                        PDF စာကြည့်တိုက်
+                        PDFs
                     </a>
                     <a href="about.php" <?= on('about.php') ?><?= ed('nav_about') ?>><?= h(T('nav_about')) ?></a>
                     <a class="btn" href="contact.php" <?= on('contact.php') ?><?= ed('nav_contact') ?>><?= h(T('nav_contact')) ?></a>
@@ -147,18 +147,7 @@ function cat_icon($data_icon)
                         <?php if ($cur): ?> / <a href="index.php#c<?= $cur['ci'] ?>"><?= h($CATS[$cur['ci']]['title']) ?></a><?php endif; ?>
                     </nav>
                     <h1 id="ph1"><?= $page['h1'] ?? h($ttl) ?></h1>
-                    <div class="meta">
-                        <span id="rt"></span>
-                        <button type="button" data-fs="-1" aria-label="သေး">
-                            <?= icon('type', 14) ?>
-                        </button>
-                        <button type="button" data-fs="1" aria-label="ကြီး">
-                            <?= icon('type', 16) ?>
-                        </button>
-                        <!-- <button type="button" onclick="print()">
-                            <?= icon('print', 14) ?> Print
-                        </button> -->
-                    </div>
+                    
                     <?php if ($adm && !empty($page['pb'])): $pg = $page['pg']; ?>
                         <div id="a-panel">
                             <label>မီနူးအမည်<input id="ap-label" value="<?= h($pg['label'] ?? '') ?>"></label>

@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../lib.php';
+// require_once __DIR__ . '/../lib.php';
 require __DIR__ . '/../includes/admin.php';
 require_admin();
 $s = $_GET['s'] ?? 'pages';
@@ -34,7 +34,7 @@ $tabs = ['pages' => ['📄', 'စာမျက်နှာများ'], 'cats' 
 </head>
 
 <body class="dash">
-    <aside class="side"><a class="brand" href="../index.php"><img src="../assets/img/fish-logo.svg" alt=""><span>Ayar<small>ADMIN</small></span></a>
+    <aside class="side"><a class="brand" href="../index.php"><span>Ayar<small>ADMIN</small></span></a>
         <nav><?php foreach ($tabs as $k => $t): ?><a href="?s=<?= $k ?>" <?= $s === $k ? ' class="on"' : '' ?>><span><?= $t[0] ?></span><?= h($t[1]) ?><?php if ($k === 'msgs' && $msgs): ?><em><?= count($msgs) ?></em><?php endif; ?></a><?php endforeach; ?></nav>
         <a class="vw" href="../index.php">🌐 Website ကို ကြည့်ပြီး ပြင်မည်</a><a class="lo" href="logout.php">Logout</a>
     </aside>
@@ -73,7 +73,7 @@ $tabs = ['pages' => ['📄', 'စာမျက်နှာများ'], 'cats' 
                         </tr><?php endforeach; ?></table>
             </section>
             <?php elseif ($s === 'msgs'): ?><?php if (!$msgs): ?><p class="empty">ရောက်လာသော စာ မရှိသေးပါ။</p><?php endif;
-                                                                                                    foreach ($msgs as $i => $m): ?><section class="card2 msg">
+                                                                                                            foreach ($msgs as $i => $m): ?><section class="card2 msg">
                 <div class="mh"><b><?= h($m['name'] ?? '') ?></b><small><?= h($m['time'] ?? '') ?></small><button data-a="msg-del" data-file="messages" data-idx="<?= $i ?>">🗑</button></div>
                 <p><?= nl2br(h($m['message'] ?? '')) ?></p><small><?= h($m['phone'] ?? '') ?> <?= h($m['email'] ?? '') ?></small>
             </section><?php endforeach; ?>
@@ -89,7 +89,12 @@ $tabs = ['pages' => ['📄', 'စာမျက်နှာများ'], 'cats' 
 <?php else: ?><form class="form wide" id="sf">
         <h2>ဆက်သွယ်ရန်အချက်အလက်</h2>
         <p class="hint">Website ၏ ဆက်သွယ်ရန် စာမျက်နှာတွင် ပြပါမည်။ စာသားများကို Website ပေါ်တွင် တိုက်ရိုက်လည်း ပြင်နိုင်ပါသည်။</p>
-        <?php $settingLabels = $LABELS ?? []; if (!$settingLabels) { $settingKeys = array_keys(($DEF ?? []) + ($DEF_IMG ?? [])); $settingLabels = array_combine($settingKeys, array_map(fn($key) => ucwords(str_replace('_', ' ', $key)), $settingKeys)) ?: []; } foreach ($settingLabels as $k => $l): $v = S($k, $DEF[$k] ?? $DEF_IMG[$k] ?? ''); ?><label><?= h($l) ?></label><?php if (isset($DEF_IMG[$k])): ?><div class="imgf"><input name="<?= h($k) ?>" value="<?= h($v) ?>" placeholder="assets/... သို့မဟုတ် https://"><?php if ($v !== ''): ?><img src="../<?= h($v) ?>" style="height:40px;border-radius:6px" alt=""><?php endif; ?></div><?php else: ?><input name="<?= h($k) ?>" value="<?= h($v) ?>"><?php endif; ?><?php endforeach; ?>
+        <?php $settingLabels = $LABELS ?? [];
+            if (!$settingLabels) {
+                $settingKeys = array_keys(($DEF ?? []) + ($DEF_IMG ?? []));
+                $settingLabels = array_combine($settingKeys, array_map(fn($key) => ucwords(str_replace('_', ' ', $key)), $settingKeys)) ?: [];
+            }
+            foreach ($settingLabels as $k => $l): $v = S($k, $DEF[$k] ?? $DEF_IMG[$k] ?? ''); ?><label><?= h($l) ?></label><?php if (isset($DEF_IMG[$k])): ?><div class="imgf"><input name="<?= h($k) ?>" value="<?= h($v) ?>" placeholder="assets/... သို့မဟုတ် https://"><?php if ($v !== ''): ?><img src="../<?= h($v) ?>" style="height:40px;border-radius:6px" alt=""><?php endif; ?></div><?php else: ?><input name="<?= h($k) ?>" value="<?= h($v) ?>"><?php endif; ?><?php endforeach; ?>
                 <button class="btn" type="button" data-a="settings-save">သိမ်းမည်</button>
     </form>
     <form class="form wide" id="pf">

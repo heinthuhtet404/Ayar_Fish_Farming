@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../lib.php';
+// require_once __DIR__ . '/../lib.php';
 require_once __DIR__ . '/lib.php';
 const ADMIN_FILE = 'admin.json';
 function admin_exists()

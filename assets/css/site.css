@@ -1427,13 +1427,13 @@ a:focus-visible {
 /* ============ 11. TEAM ============ */
 .team {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    max-width: 720px;
+    margin: 0 auto;
 }
 
 .person {
-    width: 50px;
-    height: 50px;
     background: var(--white);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
@@ -1441,6 +1441,8 @@ a:focus-visible {
     text-align: center;
     transition: all var(--t-slow);
     box-shadow: var(--sh-xs);
+    display: flex;
+    flex-direction: column;
 }
 
 .person:hover {
@@ -1451,10 +1453,12 @@ a:focus-visible {
 
 .person img {
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
+    object-position: center;
     filter: saturate(.9);
     transition: filter var(--t);
+    display: block;
 }
 
 .person:hover img {
@@ -1462,16 +1466,17 @@ a:focus-visible {
 }
 
 .person div {
-    padding: 18px 16px;
+    padding: 20px 18px 22px;
     font-size: 15px;
+    background: var(--white);
 }
 
 .person b {
     display: block;
     font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
-    font-size: 16.5px;
+    font-size: 18px;
     color: var(--ink);
-    margin-bottom: 2px;
+    margin-bottom: 4px;
     font-weight: 800;
     letter-spacing: 0;
     line-height: 1.45;
@@ -1481,8 +1486,20 @@ a:focus-visible {
 .person span {
     display: block;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .team {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .person img {
+        aspect-ratio: 4 / 3;
+    }
 }
 
 /* ============ 12. ARTICLE HERO ============ */

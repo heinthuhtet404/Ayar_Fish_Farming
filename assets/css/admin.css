@@ -1383,3 +1383,180 @@ body.dash {
     }
 }
 
+/* ============ 23. ICONS & POLISH ============ */
+.icon {
+    display: inline-block;
+    vertical-align: -0.18em;
+    flex-shrink: 0;
+    stroke-width: 2;
+}
+
+.side nav a {
+    position: relative;
+}
+
+.side nav a .icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--olive-light);
+    transition: color var(--t);
+}
+
+.side nav a:hover .icon-wrap {
+    color: var(--olive);
+}
+
+.side nav a.on .icon-wrap {
+    color: var(--ink);
+}
+
+.side .vw .icon,
+.side .lo .icon {
+    color: var(--olive-light);
+}
+
+.side .lo .icon {
+    color: #ff8f8b;
+}
+
+.dtop h1 {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dtop-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-sm);
+    background: linear-gradient(135deg, var(--blue-soft), var(--olive-soft));
+    color: var(--blue-dark);
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+}
+
+.dtop .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dtop .btn .icon {
+    stroke-width: 2.4;
+}
+
+.card2 .ac button,
+.card2 .ib {
+    padding: 7px 10px;
+    min-width: 36px;
+    justify-content: center;
+}
+
+.card2 .ac button .icon,
+.card2 .ib .icon {
+    stroke-width: 2;
+}
+
+.card2 .ac button:hover,
+.card2 .ib:hover {
+    color: var(--ink);
+}
+
+.card2 .ac button[title="ဖျက်မည်"]:hover,
+.card2 .ac button[data-a="page-del"]:hover,
+.card2 .ac button[data-a="cat-del"]:hover,
+.card2 .ac button[data-a="sp-del"]:hover,
+.card2 .ac button[data-a="msg-del"]:hover {
+    background: #fdeceb;
+    color: #a12e2a;
+    box-shadow: 0 6px 16px -6px rgba(217, 83, 79, .35);
+}
+
+.settings-tab-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blue-dark);
+}
+
+.settings-tab.active .settings-tab-icon {
+    color: var(--olive);
+}
+
+.settings-panel-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings-panel-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--r-xs);
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+}
+
+.settings-savebar-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.settings-savebar-note .icon {
+    color: var(--blue);
+}
+
+.mg button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mg button .icon {
+    stroke-width: 2;
+}
+
+.mg button:hover {
+    background: #d9534f;
+    color: var(--white);
+}
+
+/* logo-less brand */
+.side .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    padding: 4px 8px;
+}
+
+.side .brand span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.side .brand small {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    color: var(--olive);
+    background: rgba(192, 201, 96, .12);
+    padding: 2px 6px;
+    border-radius: 4px;
+    vertical-align: middle;
+}

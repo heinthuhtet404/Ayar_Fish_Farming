@@ -128,9 +128,9 @@ function cat_icon($data_icon)
                     </div>
                     <a href="fish-species.php" <?= on('fish-species.php') ?><?= ed('nav_species') ?>><?= h(T('nav_species')) ?></a>
                     <!-- <a href="fish-gallery.php" <?= on('fish-gallery.php') ?><?= ed('nav_gallery') ?>><?= h(T('nav_gallery')) ?></a> -->
-                    <a href="pdfs.php" <?= on('pdfs.php') ?>>
+                    <!-- <a href="pdfs.php" <?= on('pdfs.php') ?>>
                         PDFs
-                    </a>
+                    </a> -->
                     <a href="about.php" <?= on('about.php') ?><?= ed('nav_about') ?>><?= h(T('nav_about')) ?></a>
                     <a class="btn" href="contact.php" <?= on('contact.php') ?><?= ed('nav_contact') ?>><?= h(T('nav_contact')) ?></a>
                 </nav>
